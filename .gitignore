@@ -1,0 +1,22 @@
+node_modules/
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage/
+
+# Env files. Convex writes .env.local in packages/convex.
+.env
+.env.local
+.env.*.local
+
+# Build output and caches
+dist/
+.output/
+.tanstack/
+.nitro/
+.vite/
+.vitest/
+.stylelintcache
+
+# Local Convex backend state
+.convex/

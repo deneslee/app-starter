@@ -1,0 +1,53 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version per shared dependency. Packages use "catalog:".
+catalog:
+  '@convex-dev/react-query': 0.1.0
+  '@edge-runtime/vm': 5.0.0
+  '@mantine/core': 9.8.3
+  '@mantine/hooks': 9.8.3
+  '@tanstack/react-query': 5.108.4
+  '@tanstack/react-router': 1.170.46
+  '@tanstack/react-router-ssr-query': 1.167.3
+  '@tanstack/react-start': 1.170.0
+  '@testing-library/dom': 10.4.2
+  '@testing-library/jest-dom': 8.0.0
+  '@testing-library/react': 16.3.3
+  '@testing-library/user-event': 14.6.13
+  '@types/node': 24.19.4
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+  '@vitejs/plugin-react': 6.3.0
+  convex: 1.51.0
+  convex-test: 0.0.75
+  jsdom: 31.0.1
+  knip: 6.49.0
+  oxc-config-mantine: 1.0.3
+  postcss: 8.5.34
+  postcss-preset-mantine: 1.18.0
+  postcss-simple-vars: 7.0.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  typescript: 7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vitest: 5.1.1
+
+# Vite+ ships its own Vite and Vitest. Pin every package to them.
+overrides:
+  vite: 'catalog:'
+  vitest: 'catalog:'
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@mantine/core@9.8.3'
+  - '@mantine/hooks@9.8.3'
+  - '@tanstack/react-start-rsc@0.1.69'
+  - '@tanstack/react-start@1.170.0'
+  - '@tanstack/router-generator@1.169.0'
+  - '@tanstack/router-plugin@1.170.0'
+  - '@tanstack/start-plugin-core@1.173.0'

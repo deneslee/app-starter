@@ -1,0 +1,54 @@
+/*
+ * Dark chrome in both color schemes (QUALITY → UI: top nav and sidebar dark, content light).
+ * Minimal version for the starter. Full look → Deferred → ui area.
+ */
+.chrome {
+  --chrome-bg: var(--mantine-color-dark-8);
+  --chrome-border: var(--mantine-color-dark-5);
+  --chrome-text: var(--mantine-color-dark-0);
+  --chrome-text-dim: var(--mantine-color-dark-2);
+  --chrome-hover: var(--mantine-color-dark-6);
+  --chrome-active: var(--mantine-color-dark-5);
+
+  background-color: var(--chrome-bg);
+  border-color: var(--chrome-border);
+  color: var(--chrome-text);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  height: 100%;
+  padding-inline: var(--mantine-spacing-md);
+}
+
+.headerEnd {
+  margin-inline-start: auto;
+}
+
+.burger {
+  --burger-color: var(--chrome-text);
+}
+
+.navbar {
+  padding: var(--mantine-spacing-xs);
+}
+
+.navbar :global(.mantine-NavLink-root) {
+  --nl-bg: var(--chrome-active);
+  --nl-hover: var(--chrome-active);
+  --nl-color: var(--mantine-color-white);
+
+  border-radius: var(--mantine-radius-sm);
+  color: var(--chrome-text-dim);
+}
+
+.navbar :global(.mantine-NavLink-root:hover) {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.navbar :global(.mantine-NavLink-root[aria-current='page']) {
+  color: var(--nl-color);
+}

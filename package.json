@@ -1,0 +1,25 @@
+{
+  "name": "app-starter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @app/convex exec convex dev --start \"pnpm --filter @app/web dev\"",
+    "check": "vp check && pnpm run typecheck && knip",
+    "check:fix": "vp check --fix",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "test": "pnpm -r run test",
+    "build": "pnpm --filter @app/web run build"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "knip": "catalog:",
+    "oxc-config-mantine": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

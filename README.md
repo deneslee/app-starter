@@ -21,8 +21,9 @@ Plans and rules are in `docs/`. Agents start with `AGENTS.md`.
 
 ## First run
 
-`pnpm dev` runs `convex dev` in `packages/convex`. On the first run it asks you to log in or to
-develop locally without an account. Choose local. Convex writes `packages/convex/.env.local`; the
+`pnpm dev` runs `convex dev` in `packages/convex`. On the first run in an interactive terminal it
+asks you to log in or to develop locally without an account. Choose local. In a non-interactive
+shell (a coding agent) it creates a local deployment without a prompt. Convex writes `packages/convex/.env.local`; the
 web app reads the deployment URL from there.
 
 ## Layout

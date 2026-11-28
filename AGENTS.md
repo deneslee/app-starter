@@ -20,6 +20,7 @@ Reusable starter for modular web apps. Trusted plugins. One user. Desktop first,
 | `pnpm build` | production build of `apps/web` |
 
 Run `pnpm check && pnpm test && pnpm build` before you report work as done.
+The local Convex backend does not start when `TZ` is set. Unset `TZ` before `pnpm dev`.
 Tool choices beyond these commands → Deferred → tooling.
 
 ## Rules
@@ -27,5 +28,5 @@ Tool choices beyond these commands → Deferred → tooling.
 - Do not change Accepted decisions. Propose changes in the area doc.
 - pnpm only. Never npx. Use `pnpm dlx` / `pnpm exec`.
 - Native API first. No new abstraction without a real need (docs/QUALITY.md).
-- Import packages only through their exports: `@app/ui`, `@app/ui/test-utils`, `@app/convex/api`.
+- Import packages only through their exports (CONTRACTS K1.1). Current exports — Proposed (ARCHITECTURE): `@app/ui`, `@app/ui/test-utils`, `@app/convex/api`.
 - After a schema or function change, keep `packages/convex/convex/_generated` committed (`pnpm dev` regenerates it).

@@ -26,13 +26,13 @@ Recommendation: A — fits "starter, not a framework"
 Answer: A: copy starter per app; extract packages on real need
 Status: Accepted
 
-### P-3 How much app shell goes into the starter?
+### P-3.1 How much app shell goes into the starter?
 Options: A minimal frame · B full shell · C no shell
 Recommendation: A — full shell belongs to the ui area
 Answer: A: minimal frame (top bar, sidebar, placeholder pages); rest in ui area
 Status: Accepted
 
-### Q-2 What sets the UI quality bar now?
+### Q-2.1 What sets the UI quality bar now?
 Options: A Mantine defaults, design skill in ui area · B design skill now · reference app
 Recommendation: A — skill choice needs research
 Answer: "supabase, but for example primary color should be blue, on light mode top nav, sidebars are dark"
@@ -57,26 +57,21 @@ Recommendation: A — stack-free, 5 rules
 Answer: A: short set now (kebab-case files, PascalCase components, useX hooks, camelCase functions, Convex files per module)
 Status: Accepted
 
-### Q-2 Dark mode?
+### Q-2.2 Dark mode?
 Options: A light + dark now · B light only first · other
 Recommendation: A — cheap with Mantine, hard to add later
 Answer: A: light + dark from the start (system default, toggle in settings)
 Status: Accepted
 
-### C-4 Confirm intent-file basics (stack, one user, desktop first, zero cost, never npx)?
+### C-4 Confirm basics (stack, never npx, one user, desktop first, zero cost, non-goals)?
+Asked: round 2, again in round 3 (same answer).
 Options: accept all · accept except listed
 Recommendation: accept all
 Answer: yes (clicked; the form did not register it; confirmed in chat 2026-11-28)
 Status: Accepted
 
 ## Round 3 — remaining Must items — 2026-11-28
-### C-4 Confirm basics (stack, never npx, one user, desktop first, zero cost, non-goals)?
-Options: accept all · accept except listed
-Recommendation: accept all
-Answer: yes (clicked; the form did not register it; confirmed in chat 2026-11-28)
-Status: Accepted
-
-### P-3 What must the starter prove, besides the minimal shell?
+### P-3.2 What must the starter prove, besides the minimal shell?
 Options: one-command dev · live two-tab update · checks + CI · other (multi)
 Recommendation: all three
 Answer: pnpm dev starts host + local Convex, live edit in one tab updates another tab, fast checks locally and in CI
@@ -113,4 +108,46 @@ Status: Done
 ## Starter session — 2026-11-28
 ### — Starter run instructions
 Answer: "Use /project-foundation in Starter mode … Run the version-fit spike first … move the template to pnpm (never npx), add Convex + Query, Then build the starter … Do not change Accepted decisions."
-Status: Done. Starter decisions S-1…S-8 recorded as Proposed in plan/README.md.
+Status: Done. Starter decisions starter-1…starter-8 (first named S-1…S-8) recorded as Proposed in plan/README.md.
+
+## Review round — 2026-11-28
+### V-13 Which copy of the docs is the record?
+Options: A repo `docs/` · B Project files · C both, sync by hand
+Recommendation: A
+Answer: A: repo docs/
+Status: Accepted
+
+### V-fix Accept the mechanical doc fixes V-1, V-2, V-3, V-4, V-5, V-6, V-8, V-11, V-14, V-15, V-16?
+Options: accept all listed · accept with exceptions · one by one
+Recommendation: accept all listed
+Answer: accept all listed
+Status: Accepted (applied)
+
+### V-7, V-9, V-10 Confirm as Accepted: K4.1–K4.4; auth not replaceable; Pocock + Karpathy skills? (multi)
+Answer: "after cleanup i will check the more in detail"
+Status: open. Items stay Proposed until the user checks them.
+
+### starter-1, -2, -4, -5, -6, -8 Accept the six starter decisions?
+Options: accept all six · accept with exceptions · keep all Proposed
+Recommendation: accept all six
+Answer: "same anwer as prev" (check after cleanup)
+Status: open. Items stay Proposed.
+
+### V-deliver How to deliver the doc fixes?
+Options: push branch, user merges · push straight to main · patch file only
+Recommendation: push branch
+Answer: push straight to main
+Status: Done
+
+### V-copies What to do with the old doc copies in claude.ai Project files?
+Options: replace with one pointer · keep, add pointer · keep as they are
+Recommendation: replace with one pointer
+Answer: replace with one pointer
+Status: Done
+
+## Area: tooling — round 1 — 2026-11-28
+### tooling-1 Is the draft tooling scope right (9 items in areas/tooling.md)?
+Options: keep the 9 items · cut to the core 4 · add or cut items
+Recommendation: keep the 9 items
+Answer: keep the 9 items
+Status: Accepted

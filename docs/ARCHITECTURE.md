@@ -61,7 +61,7 @@ Status: **Accepted**.
 | AI | deploy time (Proposed) | **Accepted** seam |
 | external data sources / connectors | deploy time (Proposed) | **Accepted** seam |
 | app data (backend) | — | not replaceable. Convex-native: live queries, transactions (ADR 0003) — **Accepted** |
-| auth | — | not replaceable; provider choice Deferred → backend |
+| auth | — | not replaceable — Proposed (V-9, user confirms); provider choice Deferred → backend |
 
 ## Main flows
 1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter

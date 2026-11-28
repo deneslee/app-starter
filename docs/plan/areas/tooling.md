@@ -13,9 +13,9 @@ Depends on: starter
   6. Template extras: Storybook, stylelint, bundle visualizer (starter-3).
   7. Slow checks: browser smoke / end-to-end test, when it runs (QUALITY → Tests).
   8. Windows parity: local Windows run (V-17), CI on Windows or not, editor settings (V-25). Node 26 LTS pin in `.node-version` and CI (starter-2, Accepted).
+  9. Small fixes: root config typecheck (V-24), react-doctor (STACK → Tooling rest).
   10. Task runner: `vp run` vs Turborepo (tooling-8). Added 2026-11-28.
   11. Typecheck path: `tsc` per package vs type errors inside `vp check` (tooling-9, starter-5). Added 2026-11-28.
-  9. Small fixes: root config typecheck (V-24), react-doctor (STACK → Tooling rest).
 - Out of scope: theme and shell (ui), auth and Convex modules (backend), deploy (hosting), V-22, V-23, V-26, V-27, V-30.
 - Done when — Proposed:
   - A deliberate K1 violation fails `pnpm check` locally and in CI.

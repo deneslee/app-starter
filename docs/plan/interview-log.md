@@ -151,3 +151,32 @@ Options: keep the 9 items · cut to the core 4 · add or cut items
 Recommendation: keep the 9 items
 Answer: keep the 9 items
 Status: Accepted
+
+## Review round 2 — 2026-11-28
+### starter-1, -4, -5, -6, -8 + V-7, V-9, V-10 Accept as recommended?
+Options: accept all · accept with exceptions · not yet
+Recommendation: accept all
+Answer: "Accept, but TSC instead tsr maybe" → accepted all except starter-5 (follow-up below)
+Status: Accepted: starter-1, starter-4, starter-6, starter-8, V-7 (skills wanted), V-9 (auth not replaceable), V-10 (K4.1–K4.4)
+
+### starter-5 Typecheck: keep tsc per package, typecheck inside vp check, or research?
+Options: keep tsc per package · typecheck inside vp check · research in tooling
+Recommendation: keep tsc per package
+Answer: research in tooling
+Status: open → tooling-9
+
+### starter-2 Which Node line does the starter pin?
+Options: Node 26 LTS · keep Node 24 LTS · pin 26, CI also on 24
+Recommendation: Node 26 LTS
+Answer: Node 26 LTS (first ask returned empty; asked again)
+Status: Accepted
+
+### tooling-8 Turborepo vs the Vite+ task runner?
+Options: research in tooling · add Turborepo now · keep rejected
+Recommendation: research in tooling
+Answer: research in tooling (first ask returned empty; asked again). User note: "I might consider using turborepo"
+Status: open → tooling-8
+
+### V-17 Which steps passed on your machine?
+Answer: pnpm install; pnpm dev + two-tab test. User notes: pnpm dev worked after choosing local; Node is v26.
+Status: recorded (partial run)

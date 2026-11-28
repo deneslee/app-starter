@@ -18,7 +18,7 @@ apps/web/src/
   modules/<name>/  app modules: hooks that bind backend modules to UI
   shell/           host shell content (sidebar links)
 ```
-Package names: `@app/web`, `@app/ui`, `@app/convex` — Proposed.
+Package names: `@app/web`, `@app/ui`, `@app/convex` — **Accepted** (starter-1).
 Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only — Proposed.
 
 ## Ownership
@@ -61,7 +61,7 @@ Status: **Accepted**.
 | AI | deploy time (Proposed) | **Accepted** seam |
 | external data sources / connectors | deploy time (Proposed) | **Accepted** seam |
 | app data (backend) | — | not replaceable. Convex-native: live queries, transactions (ADR 0003) — **Accepted** |
-| auth | — | not replaceable — Proposed (V-9, user confirms); provider choice Deferred → backend |
+| auth | — | not replaceable — **Accepted** (V-9); provider choice Deferred → backend |
 
 ## Main flows
 1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter
@@ -92,6 +92,7 @@ Copy these patterns. Change them only when they are broken.
 | Connector seam: where external data runs (Convex action vs Start server) | Fetch 1 external source through the seam; show it in a page | backend area | **Accepted** |
 | Zero-cost SSR hosting + Convex + phone access | Deploy hello-world Start + Convex on free tiers; check quota-limit behaviour | hosting area | **Accepted** |
 | `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data area | Proposed |
+| Node 26 vs tool engine ranges (STACK: Vite+ asked ^22.18 / ^24.11 at research time) | Pin 26, run install with engine checks, CI | tooling | Proposed. `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
 
 ## Terms
 | Term | Meaning |

@@ -8,7 +8,7 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | UI | Mantine | **Accepted** | 9.8.3 (`@mantine/core`, `@mantine/hooks`) | REQUIREMENTS → Fixed choices | fixed by user |
 | Backend + data | Convex, local first | **Accepted** | `convex` 1.51.0; local backend `precompiled-2026-11-21` | REQUIREMENTS → Fixed choices | fixed by user |
 | Package manager | pnpm workspaces | **Accepted** | 12.23.0 via Corepack (`packageManager`) | REQUIREMENTS → Fixed choices | fixed by user; never npx |
-| Runtime | Node 24 LTS | Proposed | 24.21.0 (`.node-version`, from the template) | starter | LTS until 2028-04; engines need ≥22.12 (Start), ^22.18/^24.11 (Vite+) |
+| Runtime | Node 26 LTS | **Accepted** (starter-2, 2026-11-28) | repo still pins 24.21.0 → change `.node-version` + CI in tooling | starter | Node 26 "Lithium" is LTS; user runs v26. Engines at research time: ≥22.12 (Start), ^22.18/^24.11 (Vite+) → check for Vite+ 1.8 Not verified |
 | Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed | — | starter | official Mantine template; Yarn → pnpm done. Storybook, stylelint, Renovate, bundle visualizer left out → Deferred → tooling |
 | Server state | TanStack Query + `@convex-dev/react-query`, SSR | Proposed — spike passed | Query 5.108.4, adapter 0.1.0, `@tanstack/react-router-ssr-query` 1.167.3 | → data | official integration |
 | Client state | Zustand, shell prefs only | Proposed | Not added | → data | not needed yet: color scheme uses Mantine's native store (localStorage) |
@@ -19,6 +19,7 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | Lint/format rules | `oxc-config-mantine` | Proposed — in use | 1.0.3 | → tooling | template default |
 | Unused code | Knip | Proposed — in use | 6.49.0 | → tooling | template default |
 | Tooling (rest) | taze, react-doctor, loader files, slow checks | Deferred → tooling | Not researched | — | — |
+| Task runner | `pnpm -r` now; compare `vp run` (Vite+) vs Turborepo | Deferred → tooling (tooling-8) | Not researched | — | user considers Turborepo |
 | CI | GitHub Actions: install → check → test → build | Proposed — in use | `actions/checkout@v7`, `actions/setup-node@v7` (template) | → tooling | fast checks on every push |
 | Hosting | candidates: Convex Free + Cloudflare Workers / Vercel Hobby | Deferred → hosting | — | — | zero cost |
 
@@ -48,6 +49,9 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | https://github.com/tanstack/query (migrating-to-v5, QueryClient.query) | current docs | `ensureQueryData` → `query({ staleTime: 'static' })` | route loaders |
 | https://github.com/tanstack/router (guide/custom-link) | current docs | `createLink` with a Mantine component | sidebar links |
 | https://nodejs.org/blog/release/v24.20.0 | 2026-08-26 | Node 24 is LTS "Krypton", support to 2028-04 | runtime |
+| https://nodejs.org/about/releases/ | 2026-11-28 | v26 "Lithium" listed as LTS | runtime (starter-2) |
+| https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ | 2026-07-08 | TS 7.0 ships the native (Go) compiler as `tsc` in the `typescript` package | typecheck (starter-5) |
+| https://viteplus.dev/guide/run | 2026-11-28 | `vp run` runs package scripts with caching, dependency order, workspace awareness | task runner (tooling-8) |
 
 ## Rejected
 | Option | Layer | Why not |
@@ -56,5 +60,5 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | One package per Convex capability | backend | too much overhead (ARCHITECTURE → Package extraction) |
 | DI container | architecture | not needed (ARCHITECTURE → Composition) |
 | npx | tooling | banned |
-| Turborepo / Nx | tooling | not now; revisit only for a real unmet need |
+| Nx | tooling | not now; revisit only for a real unmet need |
 | Vite+ as Node / package-manager manager | tooling | user preference; pnpm and Node stay system tools |

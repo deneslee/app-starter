@@ -12,7 +12,9 @@ Depends on: starter
   5. Dependency updates and supply-chain policy: taze / Renovate, pnpm `minimumReleaseAge` and its exclusions (starter-3, V-21).
   6. Template extras: Storybook, stylelint, bundle visualizer (starter-3).
   7. Slow checks: browser smoke / end-to-end test, when it runs (QUALITY → Tests).
-  8. Windows parity: local Windows run (V-17), CI on Windows or not, editor settings (V-25).
+  8. Windows parity: local Windows run (V-17), CI on Windows or not, editor settings (V-25). Node 26 LTS pin in `.node-version` and CI (starter-2, Accepted).
+  10. Task runner: `vp run` vs Turborepo (tooling-8). Added 2026-11-28.
+  11. Typecheck path: `tsc` per package vs type errors inside `vp check` (tooling-9, starter-5). Added 2026-11-28.
   9. Small fixes: root config typecheck (V-24), react-doctor (STACK → Tooling rest).
 - Out of scope: theme and shell (ui), auth and Convex modules (backend), deploy (hosting), V-22, V-23, V-26, V-27, V-30.
 - Done when — Proposed:
@@ -40,6 +42,8 @@ Depends on: starter
 | tooling-5 | Dependency updates: taze (manual), Renovate (PRs), or both | — | open — research first |
 | tooling-6 | Slow checks: none yet, 1 browser smoke test locally, or smoke test in CI | — | open |
 | tooling-7 | CI on Windows too, or Windows local only | — | open |
+| tooling-8 | Task runner: keep `pnpm -r`, use `vp run` (Vite+, already installed), or add Turborepo | — | open — research first (user considers Turborepo) |
+| tooling-9 | Typecheck: `tsc` per package (TS 7 native) or type-aware Oxlint inside `vp check` | — | open — research first |
 
 ## Research
 Not researched — the area starts in the next session. Plan per question:
@@ -50,6 +54,9 @@ Not researched — the area starts in the next session. Plan per question:
 | tooling-4 | which instruction and skill folders each agent reads (root, nested) | Claude Code, Codex, Antigravity docs; one run per agent |
 | tooling-5 | pnpm 12 catalog support, `minimumReleaseAge` interplay | taze, Renovate, pnpm docs |
 | tooling-6 | Vitest browser mode vs Playwright with Vite+ | Vite+ and Vitest docs |
+| tooling-8 | caching (local, CI), config cost, Windows, overlap with `vp run`; remote cache at zero cost | viteplus.dev/guide/run, turborepo.dev docs, 1 repo that migrated |
+| tooling-9 | Oxlint type-aware `typeCheck` maturity with TS 7; per-package vs one run; speed | Vite+ check docs, Oxlint docs |
+| starter-2 | Vite+ 1.8, Start, Convex engine ranges on Node 26 | npm registry `engines`; one install with engine-strict |
 
 ## Options
 Deferred — after research.
@@ -73,7 +80,8 @@ Deferred — after decisions. Expected first slice: boundary check + one failing
 ## Verification
 | What | Environment (OS, shell, date) | Result |
 |---|---|---|
-| — | — | not run yet |
+| `pnpm install`, `pnpm dev` (chose local), two-tab test | user machine, Node v26, 2026-11-28 (user report) | pass |
+| `pnpm check`, `pnpm test`, `pnpm build`, shell check | user machine | not run yet |
 
 ## Review
 N/A — no code in this area yet.

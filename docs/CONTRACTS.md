@@ -32,10 +32,10 @@ Rules that code must follow. One rule per line, with status.
 - Interface shape per capability → Deferred → that capability's area.
 
 ## Data model
-- K4.1 One authority per data category. App data: backend. External records: their source system. Caches and indexes are derived. — Proposed
-- K4.2 One optimistic-update owner per operation. No optimistic updates by default. — Proposed
-- K4.3 Do not copy backend data into a client store. — Proposed
-- K4.4 Authorize on the server in every public backend function. Route guards are not authorization. — Proposed
+- K4.1 One authority per data category. App data: backend. External records: their source system. Caches and indexes are derived. — **Accepted**
+- K4.2 One optimistic-update owner per operation. No optimistic updates by default. — **Accepted**
+- K4.3 Do not copy backend data into a client store. — **Accepted**
+- K4.4 Authorize on the server in every public backend function. Route guards are not authorization. — **Accepted**
 - Schema → Deferred → data.
 
 ## Errors and naming

@@ -1,5 +1,6 @@
 # 0001: Flat monorepo with one Convex package
 Status: Accepted
+Date: 2026-11-28
 
 ## Context
 The starter must stay simple and still grow into modules. Splitting the backend into many packages (`convex-search`, `convex-storage`) adds overhead and fights Convex codegen and deployment.

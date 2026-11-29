@@ -1,5 +1,6 @@
 # 0002: Trusted plugins with a staged lifecycle
 Status: Accepted
+Date: 2026-11-28
 
 ## Context
 The goal is runtime plugins. Typed route trees, bundling and Convex deployment limit what can load at runtime. Untrusted code would need a sandbox and permissions.
@@ -12,5 +13,5 @@ The goal is runtime plugins. Typed route trees, bundling and Convex deployment l
 
 ## Consequences
 - No plugin engine, loader or registry in the starter.
-- Stage 2+ needs a spike in the extensions area.
+- Stage 2+ needs a spike in the extensions epic.
 - Opening to untrusted plugins would need a new ADR.

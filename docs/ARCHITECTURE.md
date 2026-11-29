@@ -8,9 +8,9 @@ packages/convex/   one backend package
   convex/          Convex functions: schema, queries, mutations; _generated committed
 packages/core/     ONLY when a shared mechanism earns it. Not created now.
 ```
-Status: **Accepted**. Create no empty folders.
+Status: **Accepted** (A-1). Create no empty folders.
 
-Inside the host (starter) — Proposed:
+Inside the host — Proposed (src: starter build):
 ```text
 apps/web/src/
   router.tsx       composition point: Convex + Query + router
@@ -19,7 +19,7 @@ apps/web/src/
   shell/           host shell content (sidebar links)
 ```
 Package names: `@app/web`, `@app/ui`, `@app/convex` — **Accepted** (starter-1).
-Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only — Proposed.
+Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only — Proposed (src: starter build).
 
 ## Ownership
 | Module | Owns | Must not |
@@ -29,45 +29,44 @@ Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only �
 | Convex (`packages/convex`) | schema, queries, mutations, backend modules | contain host/UI code; split into `convex-search` etc. |
 | Core (`packages/core`) | proven shared mechanisms | depend on host, UI, product or concrete providers |
 
-Status: **Accepted**.
+Status: **Accepted** (A-2).
 
 ## Dependency rules
-- host → ui, host → convex, host → core (if it exists). — **Accepted**
+- host → ui, host → convex, host → core (if it exists). — **Accepted** (A-3)
 - Rules: CONTRACTS K1. — **Accepted**
 - Enforce meaningful seams mechanically, not every folder. — **Accepted**
-- Tool: Oxlint `no-restricted-imports` + `import/no-cycle` in root `vite.config.ts`, run by `vp check` (tooling-2). Rule map: plan/areas/tooling.md → Guidance. — **Accepted**
+- Tool: Oxlint `no-restricted-imports` + `import/no-cycle` in root `vite.config.ts`, run by `vp check` (tooling-2, tooling-10). Rule map: epic.md (tooling) → Guidance. — **Accepted**
 
 ## Composition
-- The host is the composition root. — **Accepted**
+- The host is the composition root. — **Accepted** (A-7)
 - One composition point per runtime (browser, server, backend). No mixed registry. — **Accepted**
 - Direct imports and explicit injection. Registry only when runtime discovery needs it. No DI container. — **Accepted**
 - Selection is deployment-wide first, per context later. — **Accepted**
 
 ## Package extraction
-- A new package only for: independent install, deployment, runtime, dependency isolation, reuse or distribution. Else an internal module. — **Accepted**
+- A new package only for: independent install, deployment, runtime, dependency isolation, reuse or distribution. Else an internal module. — **Accepted** (A-8)
 - Flat packages. Group them later. — **Accepted**
-- One `packages/convex`. Inside: ordinary modules → local Convex Components → distributed Components, on evidence. — **Accepted**
+- One `packages/convex`. Inside: ordinary modules → local Convex Components → distributed Components, on evidence. — **Accepted** (ADR 0001)
 
 ## Extensibility
 - Plugins: trusted only (CONTRACTS K2). — **Accepted**
-- Lifecycle stages: 1 build-time registration → 2 runtime activation of deployed code → 3 managed install (may rebuild/redeploy) → 4 independent loading where the runtime allows. — **Accepted**
-- Starter: stage 1 only. Code shaped so stage 2 needs no restructure. Stages 2–4 → Deferred → extensions. — **Accepted**
+- Lifecycle stages: 1 build-time registration → 2 runtime activation of deployed code → 3 managed install (may rebuild/redeploy) → 4 independent loading where the runtime allows. — **Accepted** (ADR 0002)
+- Starter: stage 1 only. Code shaped so stage 2 needs no restructure. Stages 2–4 → Deferred → extensions. — **Accepted** (A-4)
 - Contributions (provider, nav/route, command, UI panel, default replacement): shape → Deferred → extensions.
-- Providers:
 
-| Capability | Replaceable when | Status |
+| Provider capability | Replaceable when | Status |
 |---|---|---|
-| storage | deploy time (Proposed) | **Accepted** seam |
-| search | deploy time (Proposed) | **Accepted** seam |
-| AI | deploy time (Proposed) | **Accepted** seam |
-| external data sources / connectors | deploy time (Proposed) | **Accepted** seam |
-| app data (backend) | — | not replaceable. Convex-native: live queries, transactions (ADR 0003) — **Accepted** |
+| storage | deploy time — Proposed | **Accepted** seam (A-5) |
+| search | deploy time — Proposed | **Accepted** seam (A-5) |
+| AI | deploy time — Proposed | **Accepted** seam (A-5) |
+| external data sources / connectors | deploy time — Proposed | **Accepted** seam (A-5, ADR 0003) |
+| app data (backend) | — | not replaceable. Convex-native: live queries, transactions — **Accepted** (A-5, ADR 0003) |
 | auth | — | not replaceable — **Accepted** (V-9); provider choice Deferred → backend |
 
 ## Main flows
-1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter
-2. Write: UI → Convex mutation (`useMutation` from `convex/react`) → subscribers update. No manual invalidation. — Proposed, implemented in starter
-3. Shell prefs: one Zustand store per request, kept in a cookie. — Proposed, not implemented. Starter: color scheme only, Mantine native (localStorage + `ColorSchemeScript`). Rest → Deferred → data
+1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter (src: starter build)
+2. Write: UI → Convex mutation (`useMutation` from `convex/react`, starter-8) → subscribers update. No manual invalidation. — Proposed, implemented in starter (src: starter build)
+3. Shell prefs: one Zustand store per request, kept in a cookie. — Proposed, not implemented (src: foundation draft). Starter: color scheme only, Mantine native (localStorage + `ColorSchemeScript`, starter-6). Rest → Deferred → data
 
 ## Reference examples
 Copy these patterns. Change them only when they are broken.
@@ -86,24 +85,13 @@ Copy these patterns. Change them only when they are broken.
 | Build-time contribution | `apps/web/src/shell/app-nav.tsx` | typed nav list (plugin stage 1); router-driven Mantine link |
 
 ## Open risks
-| Risk | Spike | When | Status |
+| Risk | Spike | Epic | Status |
 |---|---|---|---|
-| Version fit: Start, Mantine template (Yarn → pnpm), `@convex-dev/react-query`, Vite+ | Scaffold, install, run, build | before starter | **Done** — passed 2026-11-28 (STACK → Version-fit spike) |
-| Stage 2 runtime activation vs typed route tree, Vite bundle, Convex deploy | Toggle 1 bundled plugin (nav item + command) at runtime | extensions area | **Accepted** |
-| Connector seam: where external data runs (Convex action vs Start server) | Fetch 1 external source through the seam; show it in a page | backend area | **Accepted** |
-| Zero-cost SSR hosting + Convex + phone access | Deploy hello-world Start + Convex on free tiers; check quota-limit behaviour | hosting area | **Accepted** |
-| `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data area | Proposed |
-| Node 26 vs tool engine ranges | Pin 26, run install with engine checks, CI | tooling task 1 | Proposed. All engine ranges accept 26 (registry, 2026-11-29). `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
+| Version fit: Start, Mantine template (Yarn → pnpm), `@convex-dev/react-query`, Vite+ | Scaffold, install, run, build | spike | **Done** — passed 2026-11-28 (STACK → Version-fit spike) |
+| Stage 2 runtime activation vs typed route tree, Vite bundle, Convex deploy | Toggle 1 bundled plugin (nav item + command) at runtime | extensions | **Accepted** (R-1) |
+| Connector seam: where external data runs (Convex action vs Start server) | Fetch 1 external source through the seam; show it in a page | backend | **Accepted** (R-1) |
+| Zero-cost SSR hosting + Convex + phone access | Deploy hello-world Start + Convex on free tiers; check quota-limit behaviour | hosting | **Accepted** (R-1) |
+| `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data | Proposed (src: starter build) |
+| Node 26 vs tool engine ranges | Pin 26, run install with engine checks, CI | tooling (slice tooling/01) | Proposed (src: review round 2). All engine ranges accept 26 (registry, 2026-11-29). `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
 
-## Terms
-| Term | Meaning |
-|---|---|
-| Module | Small interface + private implementation. Not the same as a package. |
-| Package | Workspace unit with declared exports. |
-| Seam | Place where behaviour can change without editing callers. |
-| Capability | Functionality with its own interface (e.g. search). |
-| Provider | Concrete implementation of a capability. |
-| Plugin | Trusted contribution to the host. Can add providers, routes, commands, UI. |
-| Host | `apps/web`. Owns composition and provider selection. |
-| Execution target | Browser, server, backend, external process or pure code. |
-| Activation vs installation | Turn on deployed code vs add new code. |
+Project words (module, package, seam, capability, provider, plugin, host, execution target, activation, installation): CONTEXT.md.

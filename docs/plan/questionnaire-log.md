@@ -1,13 +1,14 @@
-# Interview log
+# Questionnaire log
+Foundation rounds. Epic rounds: decisions-log.md of each epic. Review rounds: the review file → Decisions log.
 
-## Round 0 — seeded rules — 2026-11-28
+## Foundation — round 0 — 2026-11-28
 ### K1–K5 Confirm the rules seeded from earlier answers (CONTRACTS K1.1–K1.7, K2.1–K2.7, K3.1–K3.8, K5.1; ARCHITECTURE Structure, Ownership, Dependency rules, Composition, Package extraction, lifecycle stages; QUALITY simplicity rules)
 Options: A accept all · B accept all except listed · C review one by one
 Recommendation: A — they repeat earlier explicit answers
 Answer: Accept all
 Status: Accepted
 
-## Round 1 — scope and quality — 2026-11-28
+## Foundation — round 1 — 2026-11-28
 ### A-4 Which plugin stage should the starter support?
 Options: A build-time only, shaped for stage 2 · B runtime on/off of bundled plugins · C install without rebuild · custom / defer
 Recommendation: A — no engine before a real plugin needs it
@@ -28,17 +29,17 @@ Status: Accepted
 
 ### P-3.1 How much app shell goes into the starter?
 Options: A minimal frame · B full shell · C no shell
-Recommendation: A — full shell belongs to the ui area
+Recommendation: A — full shell belongs to the ui epic
 Answer: A: minimal frame (top bar, sidebar, placeholder pages); rest in ui area
 Status: Accepted
 
 ### Q-2.1 What sets the UI quality bar now?
-Options: A Mantine defaults, design skill in ui area · B design skill now · reference app
+Options: A Mantine defaults, design skill in ui epic · B design skill now · reference app
 Recommendation: A — skill choice needs research
 Answer: "supabase, but for example primary color should be blue, on light mode top nav, sidebars are dark"
 Status: Accepted. Design skill: Deferred → ui
 
-## Round 2 — scope details — 2026-11-28
+## Foundation — round 2 — 2026-11-28
 ### A-5 How far should the backend/data seam go?
 Options: A data sources/connectors only, app data Convex-native · B per module, case by case · C whole backend · custom / defer
 Recommendation: A — keeps live queries and transactions
@@ -70,7 +71,7 @@ Recommendation: accept all
 Answer: yes (clicked; the form did not register it; confirmed in chat 2026-11-28)
 Status: Accepted
 
-## Round 3 — remaining Must items — 2026-11-28
+## Foundation — round 3 — 2026-11-28
 ### P-3.2 What must the starter prove, besides the minimal shell?
 Options: one-command dev · live two-tab update · checks + CI · other (multi)
 Recommendation: all three
@@ -93,115 +94,50 @@ Status: Accepted
 Options: version fit · plugin runtime toggle · zero-cost hosting · connector seam · none (multi)
 Recommendation: version fit only
 Answer: version fit (template, pnpm, Convex Query adapter, Vite+)
-Status: Accepted. Other spikes run in their areas.
+Status: Accepted. Other spikes run in their epics.
 
-### W-1 Area order after the starter?
+### W-1 Epic order after the starter?
 Options: A intent order · B backend first · C hosting earlier · other
 Recommendation: A
 Answer: A: tooling → ui → backend → data → extensions → hosting
 Status: Accepted
 
-### — (asked in round 2) Where to save the docs?
+### W-0 Where to save the docs? (asked in round 2)
 Answer: save it to the base (current) project files
-Status: Done
+Status: Done. Replaced by V-13 (repo `docs/` is the record).
 
-## Starter session — 2026-11-28
+## Foundation — starter handover — 2026-11-28
 ### — Starter run instructions
 Answer: "Use /project-foundation in Starter mode … Run the version-fit spike first … move the template to pnpm (never npx), add Convex + Query, Then build the starter … Do not change Accepted decisions."
-Status: Done. Starter decisions starter-1…starter-8 (first named S-1…S-8) recorded as Proposed in plan/README.md.
+Status: Done. Starter decisions starter-1…starter-8 (first named S-1…S-8): epic.md (starter).
 
-## Review round — 2026-11-28
-### V-13 Which copy of the docs is the record?
-Options: A repo `docs/` · B Project files · C both, sync by hand
-Recommendation: A
-Answer: A: repo docs/
+## Foundation — round 4 (migration) — 2026-11-29
+### W-0 Where do the planning docs live while planning (working store)?
+Options: repo, keep V-13 · claude.ai Project docs · Google Drive folder
+Recommendation: repo, keep V-13 — no copy step; coding agent sees changes at once
+Answer: "Repo, keep V-13 (Recommended)"
 Status: Accepted
 
-### V-fix Accept the mechanical doc fixes V-1, V-2, V-3, V-4, V-5, V-6, V-8, V-11, V-14, V-15, V-16?
-Options: accept all listed · accept with exceptions · one by one
-Recommendation: accept all listed
-Answer: accept all listed
-Status: Accepted (applied)
-
-### V-7, V-9, V-10 Confirm as Accepted: K4.1–K4.4; auth not replaceable; Pocock + Karpathy skills? (multi)
-Answer: "after cleanup i will check the more in detail"
-Status: open. Items stay Proposed until the user checks them.
-
-### starter-1, -2, -4, -5, -6, -8 Accept the six starter decisions?
-Options: accept all six · accept with exceptions · keep all Proposed
-Recommendation: accept all six
-Answer: "same anwer as prev" (check after cleanup)
-Status: open. Items stay Proposed.
-
-### V-deliver How to deliver the doc fixes?
-Options: push branch, user merges · push straight to main · patch file only
-Recommendation: push branch
-Answer: push straight to main
-Status: Done
-
-### V-copies What to do with the old doc copies in claude.ai Project files?
-Options: replace with one pointer · keep, add pointer · keep as they are
-Recommendation: replace with one pointer
-Answer: replace with one pointer
-Status: Done
-
-## Area: tooling — round 1 — 2026-11-28
-### tooling-1 Is the draft tooling scope right (9 items in areas/tooling.md)?
-Options: keep the 9 items · cut to the core 4 · add or cut items
-Recommendation: keep the 9 items
-Answer: keep the 9 items
+### X-1, X-2, starter prompt: Node 26 over Node 24; Turborepo open under tooling-8, Nx Not chosen; delete starter-agent-prompt.md?
+Options: accept all three · accept X-1, X-2, keep prompt · not yet
+Recommendation: accept all three — the log answers rank higher; the prompt's job is done
+Answer: "Accept all three (Recommended)"
 Status: Accepted
 
-## Review round 2 — 2026-11-28
-### starter-1, -4, -5, -6, -8 + V-7, V-9, V-10 Accept as recommended?
-Options: accept all · accept with exceptions · not yet
-Recommendation: accept all
-Answer: "Accept, but TSC instead tsr maybe" → accepted all except starter-5 (follow-up below)
-Status: Accepted: starter-1, starter-4, starter-6, starter-8, V-7 (skills wanted), V-9 (auth not replaceable), V-10 (K4.1–K4.4)
-
-### starter-5 Typecheck: keep tsc per package, typecheck inside vp check, or research?
-Options: keep tsc per package · typecheck inside vp check · research in tooling
-Recommendation: keep tsc per package
-Answer: research in tooling
-Status: open → tooling-9
-
-### starter-2 Which Node line does the starter pin?
-Options: Node 26 LTS · keep Node 24 LTS · pin 26, CI also on 24
-Recommendation: Node 26 LTS
-Answer: Node 26 LTS (first ask returned empty; asked again)
+### P-1, C-2 Accept the wording: Purpose "Reusable starter for modular web apps. Excellent code structure and UI. Not a framework."; budget details "GitHub Student Pack available. Azure only at no cost."?
+Options: accept both as written · accept P-1, drop C-2 details · accept C-2, shorten P-1
+Recommendation: accept both as written
+Answer: "Accept both as written (Recommended)"
 Status: Accepted
 
-### tooling-8 Turborepo vs the Vite+ task runner?
-Options: research in tooling · add Turborepo now · keep rejected
-Recommendation: research in tooling
-Answer: research in tooling (first ask returned empty; asked again). User note: "I might consider using turborepo"
-Status: open → tooling-8
+### Q-2.3, Q-4 Accessibility and performance expectations?
+Options: Mantine defaults + keyboard access in the shell, Q-4 → hosting · same, Q-4 → ui · WCAG 2.2 AA, Q-4 → hosting
+Recommendation: Mantine defaults + keyboard access in the shell, Q-4 → hosting
+Answer: "Mantine + keyboard; Q-4 → hosting (Recommended)"
+Status: Accepted (Q-2.3); Q-4 Deferred → hosting
 
-### V-17 Which steps passed on your machine?
-Answer: pnpm install; pnpm dev + two-tab test. User notes: pnpm dev worked after choosing local; Node is v26.
-Status: recorded (partial run)
-
-## Area: tooling — round 2 — 2026-11-29
-### tooling-2 Which tool checks K1 boundaries?
-Options: Oxlint rules (no-restricted-imports + import/no-cycle in vp check) · dependency-cruiser later (after TS 7.1 GA) · dependency-cruiser now (TS 6 alias)
-Recommendation: Oxlint rules
-Answer: Oxlint rules
-Status: Accepted
-
-### tooling-10 Should the cycle check count type-only imports?
-Options: count them (ignoreTypes: false) · ignore them (Oxlint default)
-Recommendation: count them
-Answer: count them
-Status: Accepted
-
-### tooling-3 What to do with the Convex AI files?
-Options: guidelines only (aiFiles.enabled false, remove skills, pnpm text) · small skill set in one folder · keep all, auto-install on
-Recommendation: guidelines only
-Answer: guidelines only
-Status: Accepted
-
-### tooling-11 Node 26 details: engines and @types/node?
-Options: engines >=26 and @types/node 26 · keep engines >=24.11 and @types/node 24
-Recommendation: engines >=26 and @types/node 26
-Answer: engines >=26 and @types/node 26
-Status: Accepted
+### K-6, G-1, A-1, slice tooling/01 extras — tick each one to accept (multi)
+Options: K-6 review only for rules without a lint check · G-1 CONTEXT.md glossary · A-1 host folders, exports, AGENTS.md as shared rules · slice tooling/01 extras (stop on age guard, CI on Node 26)
+Recommendation: K-6 review only
+Answer: "K-6 review-only (Recommended)" (only this one ticked)
+Status: Accepted: K-6. Open: G-1, A-1 host internals and exports (stay Proposed). Slice tooling/01 extras: not added.

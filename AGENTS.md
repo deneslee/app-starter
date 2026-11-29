@@ -3,13 +3,26 @@
 ## Project
 Reusable starter for modular web apps. Trusted plugins. One user. Desktop first, usable on a phone.
 
+## Planning docs
+PLAN-MAP.md lists every planning doc and its repo path.
+
 ## Read first
+- docs/CONTEXT.md: project words; use them in code and messages
 - docs/ARCHITECTURE.md: structure, ownership, reference examples
 - docs/QUALITY.md: code and UI rules
 - docs/CONTRACTS.md: rules that code must follow
-- docs/plan/README.md: current area and next step
+
+## Constraints
+- Package manager: pnpm 12 via Corepack (`packageManager`), pnpm workspaces. — **Accepted** (C-4)
+- Never npx. Use `pnpm dlx` / `pnpm exec`. — **Accepted** (C-4)
+- Fixed stack: TanStack Start, React, TypeScript, Mantine, Convex. — **Accepted** (C-4)
+- Runtime: Node 26 LTS. — **Accepted** (starter-2, tooling-11). The repo pins 24.21.0 until slice tooling/01 is done.
+- Vite+ is a project devDependency only (dev, build, test, check). It does not manage Node or pnpm. — **Accepted** (starter-4)
+- Keep `packages/convex/convex/_generated` committed after a schema or function change (`pnpm dev` regenerates it).
 
 ## Commands
+Verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest), 2026-11-28.
+
 | Command | Use |
 |---|---|
 | `pnpm install` | install (pnpm 12 via Corepack) |
@@ -19,14 +32,18 @@ Reusable starter for modular web apps. Trusted plugins. One user. Desktop first,
 | `pnpm test` | Vitest (UI) + convex-test (backend) |
 | `pnpm build` | production build of `apps/web` |
 
-Run `pnpm check && pnpm test && pnpm build` before you report work as done.
 The local Convex backend does not start when `TZ` is set. Unset `TZ` before `pnpm dev`.
 Tool choices beyond these commands → Deferred → tooling.
 
 ## Rules
 - Copy the patterns of the reference examples (docs/ARCHITECTURE.md → Reference examples).
-- Do not change Accepted decisions. Propose changes in the area doc.
-- pnpm only. Never npx. Use `pnpm dlx` / `pnpm exec`.
+- Do not change Accepted decisions. Write proposals in the slice's Agent record.
 - Native API first. No new abstraction without a real need (docs/QUALITY.md).
 - Import packages only through their exports (CONTRACTS K1.1). Current exports — Proposed (ARCHITECTURE): `@app/ui`, `@app/ui/test-utils`, `@app/convex/api`.
-- After a schema or function change, keep `packages/convex/convex/_generated` committed (`pnpm dev` regenerates it).
+- Run `pnpm check && pnpm test && pnpm build` before you report work as done.
+
+## Work on a slice
+- Work only from the slice file you were given.
+- Do its tasks in order. Stop at each "stop for review" mark.
+- Write results only into the slice's Agent record: commands run, environment, PASS / CONCERNS / FAIL per task, files changed, open problems, proposals.
+- Do not edit other planning docs. Do not plan, interview or research beyond what the slice asks.

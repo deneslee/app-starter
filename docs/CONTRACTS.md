@@ -1,5 +1,5 @@
 # Contracts
-Rules that code must follow. One rule per line, with status.
+One rule per line: ID `K<section>.<n>`, rule, status.
 
 ## Module public APIs
 - K1.1 Import a package only through its declared exports. No deep or relative-bypass imports. — **Accepted**
@@ -28,20 +28,26 @@ Rules that code must follow. One rule per line, with status.
 - K3.5 Replacement is explicit and validated before use. — **Accepted**
 - K3.6 One provider or many: set per capability. — **Accepted**
 - K3.7 The interface includes behaviour (errors, ordering, guarantees), not only types. All providers pass the same behaviour tests. — **Accepted**
-- K3.8 Add a seam only for a capability listed in ARCHITECTURE → Providers. Elsewhere use direct imports. — **Accepted**
-- Interface shape per capability → Deferred → that capability's area.
+- K3.8 Add a seam only for a capability listed in ARCHITECTURE → Extensibility. Elsewhere use direct imports. — **Accepted**
+- Interface shape per capability → Deferred → the epic of that capability.
 
-## Data model
-- K4.1 One authority per data category. App data: backend. External records: their source system. Caches and indexes are derived. — **Accepted**
-- K4.2 One optimistic-update owner per operation. No optimistic updates by default. — **Accepted**
-- K4.3 Do not copy backend data into a client store. — **Accepted**
-- K4.4 Authorize on the server in every public backend function. Route guards are not authorization. — **Accepted**
+## Data
+- K4.1 One authority per data category. App data: backend. External records: their source system. Caches and indexes are derived. — **Accepted** (V-10)
+- K4.2 One optimistic-update owner per operation. No optimistic updates by default. — **Accepted** (V-10)
+- K4.3 Do not copy backend data into a client store. — **Accepted** (V-10)
+- K4.4 Authorize on the server in every public backend function. Route guards are not authorization. — **Accepted** (V-10)
 - Schema → Deferred → data.
 
 ## Errors and naming
 - K5.1 Errors fail clearly. Error messages never show secrets. — **Accepted**
-- K5.2 File and folder names: kebab-case. — **Accepted**
-- K5.3 React components: PascalCase. — **Accepted**
-- K5.4 Hooks: `useX`, camelCase. — **Accepted**
-- K5.5 Functions and variables: camelCase. — **Accepted**
-- K5.6 Convex: one file per backend module (e.g. `convex/notes.ts`). — **Accepted**
+- K5.2 File and folder names: kebab-case. — **Accepted** (K-5)
+- K5.3 React components: PascalCase. — **Accepted** (K-5)
+- K5.4 Hooks: `useX`, camelCase. — **Accepted** (K-5)
+- K5.5 Functions and variables: camelCase. — **Accepted** (K-5)
+- K5.6 Convex: one file per backend module (e.g. `convex/notes.ts`). — **Accepted** (K-5)
+
+## Enforcement
+| Rule IDs | Check (tool or review) | Status |
+|---|---|---|
+| K1.1, K1.2, K1.4, K1.6 | Oxlint `no-restricted-imports` + `import/no-cycle` in `vp check`, locally and in CI | **Accepted** (tooling-2, tooling-10). Not applied yet (slice tooling/03) |
+| K1.3, K1.5, K1.7, K2, K3, K4, K5 | review (QUALITY.md → Review checklist) until the tooling epic decides more | **Accepted** (K-6) |

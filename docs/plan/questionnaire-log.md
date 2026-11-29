@@ -110,3 +110,34 @@ Status: Done. Replaced by V-13 (repo `docs/` is the record).
 ### — Starter run instructions
 Answer: "Use /project-foundation in Starter mode … Run the version-fit spike first … move the template to pnpm (never npx), add Convex + Query, Then build the starter … Do not change Accepted decisions."
 Status: Done. Starter decisions starter-1…starter-8 (first named S-1…S-8): epic.md (starter).
+
+## Foundation — round 4 (migration) — 2026-11-29
+### W-0 Where do the planning docs live while planning (working store)?
+Options: repo, keep V-13 · claude.ai Project docs · Google Drive folder
+Recommendation: repo, keep V-13 — no copy step; coding agent sees changes at once
+Answer: "Repo, keep V-13 (Recommended)"
+Status: Accepted
+
+### X-1, X-2, starter prompt: Node 26 over Node 24; Turborepo open under tooling-8, Nx Not chosen; delete starter-agent-prompt.md?
+Options: accept all three · accept X-1, X-2, keep prompt · not yet
+Recommendation: accept all three — the log answers rank higher; the prompt's job is done
+Answer: "Accept all three (Recommended)"
+Status: Accepted
+
+### P-1, C-2 Accept the wording: Purpose "Reusable starter for modular web apps. Excellent code structure and UI. Not a framework."; budget details "GitHub Student Pack available. Azure only at no cost."?
+Options: accept both as written · accept P-1, drop C-2 details · accept C-2, shorten P-1
+Recommendation: accept both as written
+Answer: "Accept both as written (Recommended)"
+Status: Accepted
+
+### Q-2.3, Q-4 Accessibility and performance expectations?
+Options: Mantine defaults + keyboard access in the shell, Q-4 → hosting · same, Q-4 → ui · WCAG 2.2 AA, Q-4 → hosting
+Recommendation: Mantine defaults + keyboard access in the shell, Q-4 → hosting
+Answer: "Mantine + keyboard; Q-4 → hosting (Recommended)"
+Status: Accepted (Q-2.3); Q-4 Deferred → hosting
+
+### K-6, G-1, A-1, slice tooling/01 extras — tick each one to accept (multi)
+Options: K-6 review only for rules without a lint check · G-1 CONTEXT.md glossary · A-1 host folders, exports, AGENTS.md as shared rules · slice tooling/01 extras (stop on age guard, CI on Node 26)
+Recommendation: K-6 review only
+Answer: "K-6 review-only (Recommended)" (only this one ticked)
+Status: Accepted: K-6. Open: G-1, A-1 host internals and exports (stay Proposed). Slice tooling/01 extras: not added.

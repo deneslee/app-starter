@@ -1,7 +1,7 @@
 # Context
 Reusable starter for modular web apps: TanStack Start, React, TypeScript, Mantine, Convex, pnpm.
 
-All terms below: Proposed (src: ARCHITECTURE → Terms; epic, slice, Agent record from the chat-planning layout).
+All terms below: Proposed (G-1).
 
 ## Language
 **Module**: small interface + private implementation. _Avoid_: package (a package is a different thing).

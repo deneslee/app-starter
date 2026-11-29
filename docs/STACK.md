@@ -9,20 +9,20 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | Backend + data | Convex, local first | **Accepted** | `convex` 1.51.0; local backend `precompiled-2026-11-21` | C-4 | fixed by user |
 | Package manager | pnpm workspaces | **Accepted** | 12.23.0 via Corepack (`packageManager`) | C-4 | fixed by user; never npx |
 | Runtime | Node 26 LTS | **Accepted** | 26.13.1 in `.node-version` (CI reads it); `engines.node >=26.0.0`; `@types/node` 26.x — not applied yet (slice tooling/01) | starter-2, tooling-11 | Node 26 "Lithium" is LTS; user runs v26. All engine ranges accept 26 (registry, 2026-11-29) |
-| Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed (src: starter build) | — | starter | official Mantine template; Yarn → pnpm done. Storybook, stylelint, Renovate, bundle visualizer left out → Deferred → tooling (starter-3) |
-| Server state | TanStack Query + `@convex-dev/react-query`, SSR | Proposed — spike passed (src: starter build) | Query 5.108.4, adapter 0.1.0, `@tanstack/react-router-ssr-query` 1.167.3 | Deferred → data | official integration |
-| Client state | Zustand, shell prefs only | Proposed (src: foundation draft) | Not added | Deferred → data | not needed yet: color scheme uses Mantine's native store (starter-6) |
+| Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed | — | starter | official Mantine template; Yarn → pnpm done. Storybook, stylelint, Renovate, bundle visualizer left out → Deferred → tooling (starter-3) |
+| Server state | TanStack Query + `@convex-dev/react-query`, SSR | Proposed — spike passed | Query 5.108.4, adapter 0.1.0, `@tanstack/react-router-ssr-query` 1.167.3 | Deferred → data | official integration |
+| Client state | Zustand, shell prefs only | Proposed | Not added | Deferred → data | not needed yet: color scheme uses Mantine's native store (starter-6) |
 | Client DB | TanStack DB | Deferred → data | — | — | evaluate on evidence |
 | Auth | shortlist: Convex Auth, Better Auth | Deferred → backend | — | — | needed for remote use; not replaceable (V-9) |
-| Tests | Vitest + Testing Library + jsdom; convex-test (edge-runtime) | Proposed — in use (src: starter build) | Vitest 5.1.1 (from Vite+), Testing Library React 16.3.3, jest-dom 8.0.0, user-event 14.6.13, jsdom 31.0.1, convex-test 0.0.75, `@edge-runtime/vm` 5.0.0 | Deferred → tooling | fast checks (Q-3) |
+| Tests | Vitest + Testing Library + jsdom; convex-test (edge-runtime) | Proposed — in use | Vitest 5.1.1 (from Vite+), Testing Library React 16.3.3, jest-dom 8.0.0, user-event 14.6.13, jsdom 31.0.1, convex-test 0.0.75, `@edge-runtime/vm` 5.0.0 | Deferred → tooling | fast checks (Q-3) |
 | Dev/build/check tool | Vite+ (`vite-plus`) as a project devDependency only | **Accepted** (starter-4) | 1.8.0 (Vite core `@voidzero-dev/vite-plus-core` 8.3.8001, Oxlint 1.94, Oxfmt 0.79) | starter-4 | from the template. Not used to manage Node or pnpm |
-| Typecheck | `tsc` per package (TS 7 native) | Proposed — in use (src: starter build) | TypeScript 7.0.2 | Deferred → tooling (tooling-9) | `vp check` = format + lint only |
-| Lint/format rules | `oxc-config-mantine` | Proposed — in use (src: starter build) | 1.0.3 | Deferred → tooling | template default |
-| Unused code | Knip | Proposed — in use (src: starter build) | 6.49.0 | Deferred → tooling | template default |
+| Typecheck | `tsc` per package (TS 7 native) | Proposed — in use | TypeScript 7.0.2 | Deferred → tooling (tooling-9) | `vp check` = format + lint only |
+| Lint/format rules | `oxc-config-mantine` | Proposed — in use | 1.0.3 | Deferred → tooling | template default |
+| Unused code | Knip | Proposed — in use | 6.49.0 | Deferred → tooling | template default |
 | Boundary checks (K1) | Oxlint built-in rules (`no-restricted-imports`, `import/no-cycle`) in root `vite.config.ts`, run by `vp check` | **Accepted** | Oxlint from Vite+ 1.8.0 — not applied yet (slice tooling/03) | tooling-2, tooling-10 | works with TS 7.0; no new tool |
 | Tooling (rest) | taze, react-doctor, loader files, slow checks | Deferred → tooling | Not researched — tooling epic | — | — |
 | Task runner | `pnpm -r` now; compare `vp run` (Vite+) vs Turborepo | Deferred → tooling (tooling-8) | Not researched — tooling epic | — | user considers Turborepo |
-| CI | GitHub Actions: install → check → test → build | Proposed — in use (src: starter build) | `actions/checkout@v7`, `actions/setup-node@v7` (template) | Deferred → tooling | fast checks on every push |
+| CI | GitHub Actions: install → check → test → build | Proposed — in use | `actions/checkout@v7`, `actions/setup-node@v7` (template) | Deferred → tooling | fast checks on every push |
 | Hosting | candidates: Convex Free + Cloudflare Workers / Vercel Hobby | Deferred → hosting | Not researched — hosting epic | — | zero cost |
 
 ## Version-fit spike (2026-11-28) — passed
@@ -64,6 +64,6 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | One package per Convex capability | backend | too much overhead (ARCHITECTURE → Package extraction, ADR 0001) |
 | DI container | architecture | not needed (ARCHITECTURE → Composition) |
 | npx | tooling | banned (C-4) |
-| Nx | tooling | not now; revisit only for a real unmet need (src: STACK, no log entry) |
+| Nx | tooling | not now; revisit only for a real unmet need |
 | Vite+ as Node / package-manager manager | tooling | starter-4: pnpm and Node stay system tools |
 | dependency-cruiser | boundary checks | needs TS ≥ 7.1; look again only under tooling-2.1 (tooling-2) |

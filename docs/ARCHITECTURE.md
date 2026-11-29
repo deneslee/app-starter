@@ -10,7 +10,7 @@ packages/core/     ONLY when a shared mechanism earns it. Not created now.
 ```
 Status: **Accepted** (A-1). Create no empty folders.
 
-Inside the host — Proposed (src: starter build):
+Inside the host — Proposed (built in the starter):
 ```text
 apps/web/src/
   router.tsx       composition point: Convex + Query + router
@@ -19,7 +19,7 @@ apps/web/src/
   shell/           host shell content (sidebar links)
 ```
 Package names: `@app/web`, `@app/ui`, `@app/convex` — **Accepted** (starter-1).
-Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only — Proposed (src: starter build).
+Exports: `@app/ui` → `.` and `./test-utils`; `@app/convex` → `./api` only — Proposed (built in the starter).
 
 ## Ownership
 | Module | Owns | Must not |
@@ -64,9 +64,9 @@ Status: **Accepted** (A-2).
 | auth | — | not replaceable — **Accepted** (V-9); provider choice Deferred → backend |
 
 ## Main flows
-1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter (src: starter build)
-2. Write: UI → Convex mutation (`useMutation` from `convex/react`, starter-8) → subscribers update. No manual invalidation. — Proposed, implemented in starter (src: starter build)
-3. Shell prefs: one Zustand store per request, kept in a cookie. — Proposed, not implemented (src: foundation draft). Starter: color scheme only, Mantine native (localStorage + `ColorSchemeScript`, starter-6). Rest → Deferred → data
+1. Read: route loader → `queryClient.query({ ...convexQuery(...), staleTime: 'static' })` → SSR on first load → `useSuspenseQuery` → live subscription. — Proposed, implemented in starter
+2. Write: UI → Convex mutation (`useMutation` from `convex/react`, starter-8) → subscribers update. No manual invalidation. — Proposed, implemented in starter
+3. Shell prefs: one Zustand store per request, kept in a cookie. — Proposed, not implemented. Starter: color scheme only, Mantine native (localStorage + `ColorSchemeScript`, starter-6). Rest → Deferred → data
 
 ## Reference examples
 Copy these patterns. Change them only when they are broken.
@@ -91,7 +91,7 @@ Copy these patterns. Change them only when they are broken.
 | Stage 2 runtime activation vs typed route tree, Vite bundle, Convex deploy | Toggle 1 bundled plugin (nav item + command) at runtime | extensions | **Accepted** (R-1) |
 | Connector seam: where external data runs (Convex action vs Start server) | Fetch 1 external source through the seam; show it in a page | backend | **Accepted** (R-1) |
 | Zero-cost SSR hosting + Convex + phone access | Deploy hello-world Start + Convex on free tiers; check quota-limit behaviour | hosting | **Accepted** (R-1) |
-| `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data | Proposed (src: starter build) |
-| Node 26 vs tool engine ranges | Pin 26, run install with engine checks, CI | tooling (slice tooling/01) | Proposed (src: review round 2). All engine ranges accept 26 (registry, 2026-11-29). `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
+| `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data | Proposed |
+| Node 26 vs tool engine ranges | Pin 26, run install with engine checks, CI | tooling (slice tooling/01) | Proposed. All engine ranges accept 26 (registry, 2026-11-29). `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
 
 Project words (module, package, seam, capability, provider, plugin, host, execution target, activation, installation): CONTEXT.md.

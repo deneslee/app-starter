@@ -1,7 +1,7 @@
 # Requirements
 
 ## Purpose
-Reusable starter for modular web apps. Excellent code structure and UI. Not a framework. — Proposed (src: REQUIREMENTS, no log entry)
+Reusable starter for modular web apps. Excellent code structure and UI. Not a framework. — **Accepted** (P-1)
 
 ## Users and access
 One user. — **Accepted** (C-4). Remote access needs auth → Deferred → backend.
@@ -24,6 +24,6 @@ Copy the starter per app. Extract shared packages only on a real need. — **Acc
 
 ## Constraints
 - Platforms: browser. Desktop first. Phone usable, not polished. — **Accepted** (C-4)
-- Budget and hosting: zero recurring cost. No paid fallback. — **Accepted** (C-4). GitHub Student Pack available. Azure only at no cost. — Proposed (src: REQUIREMENTS, no log entry)
+- Budget and hosting: zero recurring cost. No paid fallback. GitHub Student Pack available. Azure only at no cost. — **Accepted** (C-4, C-2)
 - People and agents: solo. Coding: Claude Code, Codex, Antigravity. Planning: Claude chat, ChatGPT. — **Accepted** (T-1)
 - Fixed choices and bans: AGENTS.md → Constraints

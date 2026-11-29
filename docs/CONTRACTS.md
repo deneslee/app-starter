@@ -50,4 +50,4 @@ One rule per line: ID `K<section>.<n>`, rule, status.
 | Rule IDs | Check (tool or review) | Status |
 |---|---|---|
 | K1.1, K1.2, K1.4, K1.6 | Oxlint `no-restricted-imports` + `import/no-cycle` in `vp check`, locally and in CI | **Accepted** (tooling-2, tooling-10). Not applied yet (slice tooling/03) |
-| K1.3, K1.5, K1.7, K2, K3, K4, K5 | review (QUALITY.md → Review checklist) until the tooling epic decides more | Proposed (src: migration draft, K-6) |
+| K1.3, K1.5, K1.7, K2, K3, K4, K5 | review (QUALITY.md → Review checklist) until the tooling epic decides more | **Accepted** (K-6) |

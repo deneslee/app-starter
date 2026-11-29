@@ -8,7 +8,7 @@
 | https://oxc.rs/docs/guide/usage/linter/multi-file-analysis.html | read 2026-11-29 | Module graph is built in the Oxlint core; `import/*` rules need the `import` plugin; tsconfig `paths` found automatically | K1.2 speed, setup |
 | https://zenn.dev/k0chi/articles/b3a5e3816569ee | 2026-10-06 | Vite+ project on TS 7: file-scoped `no-restricted-imports` (package name + relative-bypass regex) and `import/no-cycle` with `ignoreTypes: false` run in `vp check`; a deliberate violation failed `vp check` and CI | pattern for tooling-2 |
 | https://github.com/sverweij/dependency-cruiser/blob/main/doc/faq.md, release v18.8.0 | 2026-11-16 | Supports TS 7 only from 7.1 (beta now). With TS 7.0 installed it acts as if no TS compiler exists | dependency-cruiser not chosen now |
-| https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ | 2026-07-08 | TS 7.0 ships no API; tools that need it use `@typescript/typescript6` via an alias; 7.1 will bring a new API | why API-based tools fail |
+| https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ | 2026-07-08 | TS 7.0 ships no API; tools that need it use `@typescript/typescript6` via an alias; 7.1 will bring a new API. `--checkers` (default 4) and `--builders` flags | why API-based tools fail; tooling-9 |
 | https://nilaykabariya.blog/tested/typescript-7-compatibility-tools-tested | re-run 2026-11-07 | typescript-eslint 8.72 fails on TS 7.0.2 (peer `<6.1.0`) | eslint-plugin-boundaries path needs ESLint + TS 6 |
 | https://docs.convex.dev/cli/reference/ai-files | read 2026-11-29 | `ai-files` install/update write guidelines, Convex sections in `AGENTS.md`/`CLAUDE.md`, and skills; `disable` writes `aiFiles.enabled: false` to `convex.json` and keeps files | tooling-3 |
 | https://docs.convex.dev/ai/overview | read 2026-11-29 | `aiFiles.skills.agents` default `["claude-code", "codex"]` → one skill copy per agent folder | V-20 (two copies) |
@@ -18,8 +18,37 @@
 | https://registry.npmjs.org (package `engines`) | 2026-11-29 | vite-plus 1.8.0 `^22.18 \|\| ^24.11 \|\| >=26`; vite-plus-core 8.3.8001 `>=24.11`; react-start 1.170.0 `>=22.12`; convex 1.51.0 `>=22`; knip 6.49.0 and oxlint 1.95 `>=22.12`; typescript 7.0.2 `>=16.20` | starter-2: Node 26 fits |
 | https://nodejs.org/dist/index.json | 2026-11-29 | Latest Node 26 = v26.13.1, LTS "Lithium" | `.node-version` |
 | https://registry.npmjs.org/@types/node | 2026-11-29 | Latest 26.x = 26.6.11 (published 2026-11-26) | catalog |
+| https://code.claude.com/docs/en/memory → AGENTS.md (Exa) | read 2026-11-29 | Claude Code ≥ 2.1.277 reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in the working directory or above. A subdirectory `AGENTS.md` loads on demand only if that folder has no `CLAUDE.md`. A `CLAUDE.md` that imports `@AGENTS.md` works in every session. Setting `claude-md-and-agents-md` is user/managed settings only, not project settings | tooling-4 |
+| https://devaireviews.com/blog/agents-md-vs-claude-md/ (Exa) | 2026-09-18, tested on 2.1.277 | With only `AGENTS.md`: `DISABLE_TELEMETRY=1`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` or `disableAllHooks` loaded no project instructions, with no warning. A `CLAUDE.md` with `@AGENTS.md` loaded both in all cases | tooling-4 risk (docs say telemetry case fixed from 2.1.281; hooks case not) |
+| https://learn.chatgpt.com/docs/agent-configuration/agents-md; github.com/openai/codex `codex-rs/core/src/agents_md.rs` (Exa) | read 2026-11-29 | Codex reads `AGENTS.override.md` or `AGENTS.md` per folder from the git root down to the cwd and joins them. Budget `project_doc_max_bytes` = 32 KiB, shared across the whole chain (issue openai/codex#36371) | tooling-4: keep root file small |
+| https://antigravity.google/docs/rules/, /docs/customization-discovery/ (Exa) | read 2026-11-29 | Antigravity reads `AGENTS.md` / `GEMINI.md` / `.agents/rules/*.md` in the workspace folder and parents up to the repo root, never in subfolders below the workspace. 24 KB per file. Skills in `.agents/skills/<name>/SKILL.md` | tooling-4: package `AGENTS.md` is not loaded when the root is opened; item 4 |
+| https://pnpm.io/blog/releases/11.0; https://pnpm.io/settings (Exa) | pnpm 11.0, read 2026-11-29 | `minimumReleaseAge` default 1440 (1 day) since v11, non-strict unless set explicitly. Set explicitly → `minimumReleaseAgeStrict` true. `minimumReleaseAgeExclude` by name, or exact `name@version` (pnpm ≥ 10.19) | tooling-5, V-21 |
+| repo `pnpm-workspace.yaml` (f7af9d0) | 2026-11-29 | No `minimumReleaseAge` set (pnpm 12 default 1 day applies). 7 exact-version excludes, all versions from before 2026-11-28 | V-21: excludes can go |
+| https://github.com/renovatebot/renovate/blob/main/docs/usage/key-concepts/minimum-release-age.md (Exa) | read 2026-11-29 | Renovate reads pnpm catalogs; with pnpm ≥ 11 it uses the larger of its own and pnpm's `minimumReleaseAge`; honours `minimumReleaseAgeExclude` names | tooling-5 |
+| https://github.com/voidzero-dev/vite-plus/releases (v1.8.0) | 2026-11-24 | `vp migrate` offers Renovate preset `group:vitePlus` | tooling-5 |
+| https://github.com/antfu-collective/taze (+ PRs #268, #271) | 19.13+, 2026-05 | taze updates pnpm catalogs, GitHub Actions versions and `.node-version`; reads `minimumReleaseAge` and its excludes from `pnpm-workspace.yaml` | tooling-5 |
+| https://viteplus.dev/guide/run, /guide/cache | read 2026-11-29 | `vp run -r` runs scripts in dependency order; scripts are not cached unless `--cache` or `run.cache.scripts: true`; tasks in `vite.config.ts` are cached; local cache only (no remote cache in docs) | tooling-8 |
+| https://blog.pcvera.dev/posts/examination-of-monorepo-task-runner-caching/ | 2026-05-02 | Test of 6 runners: Vite+ failed "replay N-1st build"; Turborepo failed "cache unchanged dependant" | tooling-8 |
+| https://github.com/voidzero-dev/vite-plus/discussions/1216 | 2026-04-03 | From Turborepo to Vite+: `vp run test -r` is the intended monorepo pattern | tooling-8 |
+| https://viteplus.dev/guide/check, /guide/lint | read 2026-11-29 | With `lint.options.typeAware` and `typeCheck` both true, `vp check` type-checks through `tsrs-lint`. Vite+ recommends both | tooling-9 |
+| https://oxc.rs/blog/2026-11-17-faster-type-aware-linting-with-tsrs; https://github.com/oxc-project/tsrs/releases | 2026-11-17; tsrs 7.1.0-beta.tsrs3–5 | tsrs = Rust port of TS 7, targets TS **7.1 beta**. Default mode reports type errors only for files Oxlint selects; fast mode (`TSRS_FAST=1`) matches `tsrs --noEmit` per tsconfig | tooling-9: version skew vs pinned TS 7.0.2 |
+| Vite+ 1.8.0 release notes | 2026-11-24 | Vite+ 1.8.0 bundles tsrs 7.1.0-beta.tsrs4; "type check can report errors in code that passed before" | tooling-9 |
+| https://codingdunia.com/blog/typescript-7-monorepo-migration/ | 2026-07-20 | `tsc --build` with project references needs `composite: true` and declaration emit in every package | tooling-9 option not chosen |
+| https://code.visualstudio.com/docs/typescript/typescript-transpiling; marketplace `TypeScriptTeam.native-preview` | read 2026-11-29 | Key is `js/ts.tsdk.path` (e.g. `./node_modules/typescript`); TS 7 language server via extension and `js/ts.experimental.useTsgo: true` | V-25 |
+| https://github.com/storybookjs/storybook/issues/33789, #35332 | 2026-03 / 2026-08 | Storybook supports Vite 8; a Rolldown bug was fixed in rolldown 1.1.4 | item 6 |
+| https://rolldown.rs/builtin-plugins/bundle-analyzer; https://devtools.vite.dev/rolldown/; registry.vite.dev | read 2026-11-29 | Rolldown has an experimental built-in bundle analyzer; Vite DevTools shows a Rolldown treemap; `rollup-plugin-visualizer` declares Vite 8 support | item 6 |
+| https://www.react.doctor/docs, /docs/reference/cli-reference; github.com/millionco/react-doctor | read 2026-11-29 | Docs run it through `npx react-doctor@latest`; telemetry on by default (`--no-telemetry`); supply-chain check calls Socket.dev; site notes a licence is needed for AI training and large-scale commercial use; overlaps Oxlint React rules and Knip | item 9 |
+| https://vitest.dev/guide/browser/; https://www.epicweb.dev/vitest-browser-mode-vs-playwright | read 2026-11-29 | Vitest Browser Mode tests components in a real browser; app routing + server + backend need Playwright Test | tooling-6 |
+| https://docs.github.com/en/billing/reference/actions-runner-pricing; /product-usage-included | read 2026-11-29 | Private repo: GitHub Free has $12 included compute per month. Linux 2-core $0.006/min, Windows 2-core $0.010/min. Public repos free | tooling-7 (repo `deneslee/app-starter` is private) |
+| https://github.com/convex/convex-backend/issues/638 | 2026-11-09 | Convex publishes a local backend for Windows x64 (not ARM64) | tooling-7 |
+| https://pnpm.io/agent-skills; https://pnpm.io/cli/permissions; pnpm 12.11, 12.18, 12.22 notes | read 2026-11-29 | pnpm ≥ 12.11 links approved skills from direct dependencies into existing agent skill dirs (`.claude/skills`, `.agents/skills`, …); approval in `permissions.<pkg>.skills` (`true` or a list); `skills.dirs` picks dirs; links are gitignored by pnpm; `pnpm approve` fails in CI without names | item 4 (starter-7) |
+| https://tanstack.com/intent/latest/docs/overview; Vercel KB guide | read 2026-11-29 | TanStack Intent CLI (alpha) writes an allowlist in `package.json#intent.skills` and a guidance block into `AGENTS.md`/`CLAUDE.md`; optional hooks | item 4: overlaps pnpm native linking |
+| https://code.claude.com/docs/en/skills; anthropics/claude-code#16345; skillsboard.sh matrix | read 2026-11-29 | Claude Code loads project skills from `.claude/skills` only; Codex and Antigravity use `.agents/skills` | item 4 |
+| https://github.com/mattpocock/skills (README) | read 2026-11-29 | 56 skills. Install as plugin: Claude Code `claude plugin install mattpocock-skills@claude-plugins-official`; Codex `codex plugin marketplace add mattpocock/skills` + `codex plugin add mattpocock-skills@mattpocock`; plugins auto-update; no per-skill choice in a plugin. Antigravity: no documented install. Includes planning skills (`grilling`, `to-spec`, `to-tickets`, `implement`, `wayfinder`); model-invoked: `codebase-design`, `tdd`, `diagnosing-bugs`, `code-review`, `grilling`, `research` | item 4 (V-7) |
+| https://github.com/multica-ai/andrej-karpathy-skills (README) | read 2026-11-29 | One `CLAUDE.md` with 4 principles (think before coding, simplicity first, surgical changes, goal-driven execution); Claude Code plugin or copy the file; licence Not verified | item 4 (V-7) |
+| aitmpl `search_components` "karpathy guidelines" (skills) | 2026-11-29 | No catalog match | item 4 |
 
-Not verified: `import/no-cycle` follows `@app/*` workspace links across packages; `vp check` (Vite+ 1.8.0) passes lint `overrides` through to Oxlint; `pnpm dev` runs `npx skills@latest` today. Slices tooling/02 and tooling/03 check them.
+Not verified (each needs a recorded run, named slice in epic.md): `import/no-cycle` follows `@app/*` workspace links across packages; `vp check` (Vite+ 1.8.0) passes lint `overrides` through to Oxlint; `pnpm dev` runs `npx skills@latest` today; pnpm skill links work on Windows and are read by Antigravity; root `AGENTS.md` + `@AGENTS.md` loads in Claude Code, Codex and Antigravity on this repo; `./node_modules/typescript` works as `js/ts.tsdk.path` on Windows; Pocock plugin install in Antigravity.
 
 ## Options
 ### tooling-2 Boundary check
@@ -38,3 +67,68 @@ Recommendation was: Oxlint built-in rules — no new tool, already in the check 
 | Small skill set in one folder, auto-install off | yes | hand updates; skill choice not researched | medium |
 | Keep all, auto-install on | no: npx at dev start, two copies, npx text returns | supply chain (`skills@latest`) | none |
 Recommendation was: guidelines only — removes the npx runs and the 2 × 34 skills now; skills are chosen on evidence in backend.
+
+### tooling-4 Loader files
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| `AGENTS.md` is the source; next to each one a one-line `CLAUDE.md` with `@AGENTS.md`; root `AGENTS.md` points to package files | yes: all three agents; works in every Claude Code session | one extra file per folder | low |
+| `AGENTS.md` only, no `CLAUDE.md` | yes on Claude Code ≥ 2.1.277 | silent empty context when hooks are disabled (and telemetry off before 2.1.281); `packages/convex/CLAUDE.md` must go | low |
+| Generated per agent (rule generator) | yes | new tool, generated files to keep in sync | medium |
+Recommendation: `AGENTS.md` + thin `CLAUDE.md` import.
+
+### tooling-5 Dependency updates
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| taze by hand (pinned devDependency) | yes: catalog, Actions and `.node-version`; reads pnpm age gate | updates only when the user runs it | low |
+| Renovate (GitHub App, PRs) | yes: catalog, age gate, `group:vitePlus` | PR noise; CI minutes on a private repo | medium |
+| both | yes | two tools for one job | medium |
+Recommendation: taze by hand; set `minimumReleaseAge: 1440` explicitly; remove the 7 exact-version excludes.
+
+### tooling-6 Slow checks
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| none now, Deferred → ui | yes (Q-3 fast checks only) | no browser check until ui | none |
+| 1 Playwright smoke test, run locally | yes | browser download; needs local Convex running | medium |
+| smoke test in CI | yes | Convex local backend in CI Not verified; more minutes | high |
+Recommendation: Deferred → ui (the full shell is built there).
+
+### tooling-7 Windows in CI
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| Windows local only | yes (user runs Windows) | breaks from Linux-only agents seen late | none |
+| Windows job on push to `main` + manual run | yes | ~$0.05 per run from the $12 included | low |
+| Windows on every push and PR | yes | doubles CI cost | low |
+Recommendation: Windows job on push to `main` + `workflow_dispatch`.
+
+### tooling-8 Task runner
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| keep `pnpm -r` | yes: 3 packages, fast already | no cache | none |
+| `vp run -r` (Vite+) | yes: already installed, local cache | cache replay gap in one test | low |
+| Turborepo | yes | new tool, `turbo.json`; overlaps Vite+ | medium |
+Recommendation: keep `pnpm -r`; revisit with timings when CI passes ~5 min.
+
+### tooling-9 Typecheck
+| Option | Fits requirements | Risk | Effort |
+|---|---|---|---|
+| `tsc --noEmit` per package (TS 7.0.2) + root typecheck (V-24) | yes: GA compiler, same as pinned version | one more step after `vp check` | low |
+| `typeCheck: true` in `vp check` (tsrs) | yes: one command | tsrs targets TS 7.1 beta, project pins 7.0.2 | low |
+| root `tsc --build` with references | yes | `composite` + declaration emit everywhere | medium |
+Recommendation: tsc per package + root typecheck.
+
+### Scope item 4 Skills
+| Need | Options | Recommendation |
+|---|---|---|
+| TanStack skills | pnpm native `permissions` + `skills.dirs` · TanStack Intent CLI · none | pnpm native: no new tool, no npx |
+| Pocock skills | global plugin per agent · copy 3 skills into the repo · not now | global plugin (Claude Code, Codex); Antigravity Not verified |
+| Karpathy rules | own 4 lines in root `AGENTS.md` · plugin · copy file | own lines in `AGENTS.md` (all agents, no install) |
+
+### Scope items 6 and 9
+| Item | Recommendation |
+|---|---|
+| Storybook | Deferred → ui |
+| stylelint | Not chosen now (little custom CSS); revisit in ui |
+| bundle visualizer | Deferred → hosting (Q-4) |
+| react-doctor | Not chosen now: overlaps Oxlint + Knip, telemetry default, licence note |
+| root config typecheck (V-24) | in tooling-9 |
+| editor settings (V-25) | `./node_modules/typescript`, `useTsgo: true`, recommend the TS 7 extension |

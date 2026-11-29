@@ -8,7 +8,7 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | UI | Mantine | **Accepted** | 9.8.3 (`@mantine/core`, `@mantine/hooks`) | REQUIREMENTS → Fixed choices | fixed by user |
 | Backend + data | Convex, local first | **Accepted** | `convex` 1.51.0; local backend `precompiled-2026-11-21` | REQUIREMENTS → Fixed choices | fixed by user |
 | Package manager | pnpm workspaces | **Accepted** | 12.23.0 via Corepack (`packageManager`) | REQUIREMENTS → Fixed choices | fixed by user; never npx |
-| Runtime | Node 26 LTS | **Accepted** (starter-2, 2026-11-28) | repo still pins 24.21.0 → change `.node-version` + CI in tooling | starter | Node 26 "Lithium" is LTS; user runs v26. Engines at research time: ≥22.12 (Start), ^22.18/^24.11 (Vite+) → check for Vite+ 1.8 Not verified |
+| Runtime | Node 26 LTS | **Accepted** (starter-2, tooling-11) | 26.13.1 in `.node-version` (CI reads it); `engines.node >=26.0.0`; `@types/node` 26.x — not applied yet (tooling task 1) | starter, tooling | Node 26 "Lithium" is LTS; user runs v26. All engine ranges accept 26 (registry, 2026-11-29) |
 | Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed | — | starter | official Mantine template; Yarn → pnpm done. Storybook, stylelint, Renovate, bundle visualizer left out → Deferred → tooling |
 | Server state | TanStack Query + `@convex-dev/react-query`, SSR | Proposed — spike passed | Query 5.108.4, adapter 0.1.0, `@tanstack/react-router-ssr-query` 1.167.3 | → data | official integration |
 | Client state | Zustand, shell prefs only | Proposed | Not added | → data | not needed yet: color scheme uses Mantine's native store (localStorage) |
@@ -18,6 +18,7 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | Dev/build/check tool | Vite+ (`vite-plus`) as a project devDependency only | Proposed — in use | 1.8.0 (Vite core `@voidzero-dev/vite-plus-core` 8.3.8001, Oxlint 1.94, Oxfmt 0.79) | starter | from the template. Not used to manage Node or pnpm |
 | Lint/format rules | `oxc-config-mantine` | Proposed — in use | 1.0.3 | → tooling | template default |
 | Unused code | Knip | Proposed — in use | 6.49.0 | → tooling | template default |
+| Boundary checks (K1) | Oxlint built-in rules (`no-restricted-imports`, `import/no-cycle`) in root `vite.config.ts`, run by `vp check` | **Accepted** (tooling-2, tooling-10) | Oxlint from Vite+ 1.8.0 — not applied yet (tooling task 3) | tooling | works with TS 7.0; no new tool. dependency-cruiser needs TS ≥ 7.1 (not chosen now) |
 | Tooling (rest) | taze, react-doctor, loader files, slow checks | Deferred → tooling | Not researched | — | — |
 | Task runner | `pnpm -r` now; compare `vp run` (Vite+) vs Turborepo | Deferred → tooling (tooling-8) | Not researched | — | user considers Turborepo |
 | CI | GitHub Actions: install → check → test → build | Proposed — in use | `actions/checkout@v7`, `actions/setup-node@v7` (template) | → tooling | fast checks on every push |
@@ -52,6 +53,8 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | https://nodejs.org/about/releases/ | 2026-11-28 | v26 "Lithium" listed as LTS | runtime (starter-2) |
 | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ | 2026-07-08 | TS 7.0 ships the native (Go) compiler as `tsc` in the `typescript` package | typecheck (starter-5) |
 | https://viteplus.dev/guide/run | 2026-11-28 | `vp run` runs package scripts with caching, dependency order, workspace awareness | task runner (tooling-8) |
+| registry.npmjs.org `engines`; nodejs.org/dist/index.json | 2026-11-29 | Vite+ 1.8.0 `>=26`, Start `>=22.12`, Convex `>=22`; latest Node 26 = 26.13.1 | runtime (starter-2) |
+| oxc.rs linter rules + dependency-cruiser FAQ (v18.8.0) | 2026-11-29 | Oxlint import rules need no TS API; dependency-cruiser needs TS ≥ 7.1 | boundary checks (tooling-2); details in plan/areas/tooling.md → Research |
 
 ## Rejected
 | Option | Layer | Why not |

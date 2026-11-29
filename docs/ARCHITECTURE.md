@@ -34,7 +34,8 @@ Status: **Accepted**.
 ## Dependency rules
 - host → ui, host → convex, host → core (if it exists). — **Accepted**
 - Rules: CONTRACTS K1. — **Accepted**
-- Enforce meaningful seams mechanically, not every folder. Tool → Deferred → tooling. — **Accepted**
+- Enforce meaningful seams mechanically, not every folder. — **Accepted**
+- Tool: Oxlint `no-restricted-imports` + `import/no-cycle` in root `vite.config.ts`, run by `vp check` (tooling-2). Rule map: plan/areas/tooling.md → Guidance. — **Accepted**
 
 ## Composition
 - The host is the composition root. — **Accepted**
@@ -92,7 +93,7 @@ Copy these patterns. Change them only when they are broken.
 | Connector seam: where external data runs (Convex action vs Start server) | Fetch 1 external source through the seam; show it in a page | backend area | **Accepted** |
 | Zero-cost SSR hosting + Convex + phone access | Deploy hello-world Start + Convex on free tiers; check quota-limit behaviour | hosting area | **Accepted** |
 | `@convex-dev/react-query` is 0.x (0.1.0) | Watch releases; adapter API may change | data area | Proposed |
-| Node 26 vs tool engine ranges (STACK: Vite+ asked ^22.18 / ^24.11 at research time) | Pin 26, run install with engine checks, CI | tooling | Proposed. `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
+| Node 26 vs tool engine ranges | Pin 26, run install with engine checks, CI | tooling task 1 | Proposed. All engine ranges accept 26 (registry, 2026-11-29). `pnpm install` + `pnpm dev` passed on Node v26 (user machine, 2026-11-28) |
 
 ## Terms
 | Term | Meaning |

@@ -12,13 +12,23 @@ PLAN-MAP.md lists every planning doc and its repo path.
 - docs/QUALITY.md: code and UI rules
 - docs/CONTRACTS.md: rules that code must follow
 
+## Packages
+Before you work in a package, read its `AGENTS.md` if it has one. Today: `packages/convex/AGENTS.md` (Convex rules and `convex/_generated/ai/guidelines.md`).
+
 ## Constraints
 - Package manager: pnpm 12 via Corepack (`packageManager`), pnpm workspaces. — **Accepted** (C-4)
 - Never npx. Use `pnpm dlx` / `pnpm exec`. — **Accepted** (C-4)
 - Fixed stack: TanStack Start, React, TypeScript, Mantine, Convex. — **Accepted** (C-4)
-- Runtime: Node 26 LTS. — **Accepted** (starter-2, tooling-11). The repo pins 24.21.0 until slice tooling/01 is done.
+- Runtime: Node 26 LTS. — **Accepted** (starter-2, tooling-11). The repo pins 24.21.0 until the tooling checks slice is done.
 - Vite+ is a project devDependency only (dev, build, test, check). It does not manage Node or pnpm. — **Accepted** (starter-4)
+- New package versions install only after 1 day (`minimumReleaseAge`). Do not add excludes to get around it. — **Accepted** (tooling-5)
 - Keep `packages/convex/convex/_generated` committed after a schema or function change (`pnpm dev` regenerates it).
+
+## Working rules
+- Think first. Say your assumptions. If something is unclear, stop and ask. Do not guess. — **Accepted** (tooling-12.3)
+- Keep it simple. Write the least code that does the task. No extra features, options or abstractions. — **Accepted** (tooling-12.3)
+- Change only what the task needs. Do not reformat or refactor nearby code. Remove only what your change made unused. — **Accepted** (tooling-12.3)
+- Work to checks. Turn the task into criteria you can test, then loop until they pass. — **Accepted** (tooling-12.3)
 
 ## Commands
 Verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest), 2026-11-28.
@@ -33,7 +43,7 @@ Verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest), 202
 | `pnpm build` | production build of `apps/web` |
 
 The local Convex backend does not start when `TZ` is set. Unset `TZ` before `pnpm dev`.
-Tool choices beyond these commands → Deferred → tooling.
+Dependency updates: `pnpm exec taze` (tooling-5), after the tooling checks slice adds it. Run it only when the user asks.
 
 ## Rules
 - Copy the patterns of the reference examples (docs/ARCHITECTURE.md → Reference examples).
@@ -46,4 +56,4 @@ Tool choices beyond these commands → Deferred → tooling.
 - Work only from the slice file you were given.
 - Do its tasks in order. Stop at each "stop for review" mark.
 - Write results only into the slice's Agent record: commands run, environment, PASS / CONCERNS / FAIL per task, files changed, open problems, proposals.
-- Do not edit other planning docs. Do not plan, interview or research beyond what the slice asks.
+- Do not edit other planning docs. Do not plan, interview or research beyond what the slice asks. Do not use planning skills (for example `grilling`, `to-spec`, `to-tickets`, `wayfinder`).

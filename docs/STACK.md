@@ -1,6 +1,6 @@
 # Stack
 
-Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026-11-28.
+Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026-11-28; tooling rows 2026-11-29.
 
 | Layer | Choice | Status | Version | Decided in | Why (one line) |
 |---|---|---|---|---|---|
@@ -8,21 +8,23 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | UI | Mantine | **Accepted** | 9.8.3 (`@mantine/core`, `@mantine/hooks`) | C-4 | fixed by user |
 | Backend + data | Convex, local first | **Accepted** | `convex` 1.51.0; local backend `precompiled-2026-11-21` | C-4 | fixed by user |
 | Package manager | pnpm workspaces | **Accepted** | 12.23.0 via Corepack (`packageManager`) | C-4 | fixed by user; never npx |
-| Runtime | Node 26 LTS | **Accepted** | 26.13.1 in `.node-version` (CI reads it); `engines.node >=26.0.0`; `@types/node` 26.x — not applied yet (slice tooling/01) | starter-2, tooling-11 | Node 26 "Lithium" is LTS; user runs v26. All engine ranges accept 26 (registry, 2026-11-29) |
-| Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed | — | starter | official Mantine template; Yarn → pnpm done. Storybook, stylelint, Renovate, bundle visualizer left out → Deferred → tooling (starter-3) |
+| Supply chain | pnpm `minimumReleaseAge: 1440` set explicitly (strict); exact-version excludes only while that version is younger than the age, then removed | **Accepted** — not applied yet (checks slice) | pnpm 12.23.0 | tooling-5 | pnpm default is 1 day but not strict; V-21 |
+| Runtime | Node 26 LTS | **Accepted** | 26.13.1 in `.node-version` (CI reads it); `engines.node >=26.0.0`; `@types/node` 26.x — not applied yet (checks slice) | starter-2, tooling-11 | Node 26 "Lithium" is LTS; user runs v26. All engine ranges accept 26 (registry, 2026-11-29) |
+| Starter template | `mantinedev/mantine-tanstack-start-template` (commit f2a4a3b, 2026-11-22) | Proposed — spike passed | — | starter | official Mantine template; Yarn → pnpm done. Extras: Storybook Deferred → ui, bundle visualizer Deferred → hosting, stylelint and Renovate not chosen now (tooling-13, tooling-5) |
 | Server state | TanStack Query + `@convex-dev/react-query`, SSR | Proposed — spike passed | Query 5.108.4, adapter 0.1.0, `@tanstack/react-router-ssr-query` 1.167.3 | Deferred → data | official integration |
 | Client state | Zustand, shell prefs only | Proposed | Not added | Deferred → data | not needed yet: color scheme uses Mantine's native store (starter-6) |
 | Client DB | TanStack DB | Deferred → data | — | — | evaluate on evidence |
 | Auth | shortlist: Convex Auth, Better Auth | Deferred → backend | — | — | needed for remote use; not replaceable (V-9) |
-| Tests | Vitest + Testing Library + jsdom; convex-test (edge-runtime) | Proposed — in use | Vitest 5.1.1 (from Vite+), Testing Library React 16.3.3, jest-dom 8.0.0, user-event 14.6.13, jsdom 31.0.1, convex-test 0.0.75, `@edge-runtime/vm` 5.0.0 | Deferred → tooling | fast checks (Q-3) |
+| Tests | Vitest + Testing Library + jsdom; convex-test (edge-runtime) | Proposed — in use | Vitest 5.1.1 (from Vite+), Testing Library React 16.3.3, jest-dom 8.0.0, user-event 14.6.13, jsdom 31.0.1, convex-test 0.0.75, `@edge-runtime/vm` 5.0.0 | Q-3 | fast checks (Q-3). Slow checks Deferred → ui (tooling-6) |
 | Dev/build/check tool | Vite+ (`vite-plus`) as a project devDependency only | **Accepted** (starter-4) | 1.8.0 (Vite core `@voidzero-dev/vite-plus-core` 8.3.8001, Oxlint 1.94, Oxfmt 0.79) | starter-4 | from the template. Not used to manage Node or pnpm |
-| Typecheck | `tsc` per package (TS 7 native) | Proposed — in use | TypeScript 7.0.2 | Deferred → tooling (tooling-9) | `vp check` = format + lint only |
-| Lint/format rules | `oxc-config-mantine` | Proposed — in use | 1.0.3 | Deferred → tooling | template default |
-| Unused code | Knip | Proposed — in use | 6.49.0 | Deferred → tooling | template default |
-| Boundary checks (K1) | Oxlint built-in rules (`no-restricted-imports`, `import/no-cycle`) in root `vite.config.ts`, run by `vp check` | **Accepted** | Oxlint from Vite+ 1.8.0 — not applied yet (slice tooling/03) | tooling-2, tooling-10 | works with TS 7.0; no new tool |
-| Tooling (rest) | taze, react-doctor, loader files, slow checks | Deferred → tooling | Not researched — tooling epic | — | — |
-| Task runner | `pnpm -r` now; compare `vp run` (Vite+) vs Turborepo | Deferred → tooling (tooling-8) | Not researched — tooling epic | — | user considers Turborepo |
-| CI | GitHub Actions: install → check → test → build | Proposed — in use | `actions/checkout@v7`, `actions/setup-node@v7` (template) | Deferred → tooling | fast checks on every push |
+| Typecheck | `tsc --noEmit` per package (TS 7 native) + root config typecheck; `lint.options.typeCheck: false` | **Accepted** — root part not applied yet (checks slice) | TypeScript 7.0.2 | tooling-9 | GA compiler = pinned version; tsrs in `vp check` targets TS 7.1 beta |
+| Lint/format rules | `oxc-config-mantine` | Proposed — in use | 1.0.3 | — | template default; not asked in tooling |
+| Unused code | Knip | Proposed — in use | 6.49.0 | — | template default; not asked in tooling |
+| Boundary checks (K1) | Oxlint built-in rules (`no-restricted-imports`, `import/no-cycle`) in root `vite.config.ts`, run by `vp check` | **Accepted** | Oxlint from Vite+ 1.8.0 — not applied yet (checks slice) | tooling-2, tooling-10 | works with TS 7.0; no new tool |
+| Dependency updates | taze, by hand (`pnpm exec taze`), pinned root devDependency | **Accepted** — not added yet (checks slice) | latest that passes `minimumReleaseAge` | tooling-5 | updates catalog, Actions, `.node-version`; reads the pnpm age gate |
+| React scan | react-doctor, one manual run (`pnpm dlx`, pinned, `--no-telemetry`) | **Accepted** as one run (agent files slice) | pinned in the slice record | tooling-13 | overlaps Oxlint + Knip; telemetry on by default |
+| Task runner | `pnpm -r` | **Accepted** | pnpm 12.23.0 | tooling-8 | 3 packages; little to cache. Look again with timings when CI passes ~5 min |
+| CI | GitHub Actions: install → check → test → build. Linux on every push and PR; Windows (`windows-latest`) on push to `main` + `workflow_dispatch` | **Accepted** — Windows job not added yet (checks slice) | `actions/checkout@v7`, `actions/setup-node@v7` (template) | tooling-7 | private repo: $12 included per month; Windows ~$0.05 per run |
 | Hosting | candidates: Convex Free + Cloudflare Workers / Vercel Hobby | Deferred → hosting | Not researched — hosting epic | — | zero cost |
 
 ## Version-fit spike (2026-11-28) — passed
@@ -56,6 +58,7 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | https://viteplus.dev/guide/run | 2026-11-28 | `vp run` runs package scripts with caching, dependency order, workspace awareness | task runner (tooling-8) |
 | registry.npmjs.org `engines`; nodejs.org/dist/index.json | 2026-11-29 | Vite+ 1.8.0 `>=26`, Start `>=22.12`, Convex `>=22`; latest Node 26 = 26.13.1 | runtime (starter-2) |
 | oxc.rs linter rules + dependency-cruiser FAQ (v18.8.0) | 2026-11-29 | Oxlint import rules need no TS API; dependency-cruiser needs TS ≥ 7.1 | boundary checks (tooling-2); details in research.md (tooling) |
+| pnpm settings, Renovate, taze, Vite+ check/run, tsrs releases, GitHub billing, react-doctor | 2026-11-29 | Facts behind tooling-5, -7, -8, -9, -13 | details in research.md (tooling) |
 
 ## Not chosen
 | Option | Layer | Why not chosen |
@@ -67,3 +70,9 @@ Versions are pinned once in `pnpm-workspace.yaml` → `catalog`. Researched 2026
 | Nx | tooling | not now; revisit only for a real unmet need |
 | Vite+ as Node / package-manager manager | tooling | starter-4: pnpm and Node stay system tools |
 | dependency-cruiser | boundary checks | needs TS ≥ 7.1; look again only under tooling-2.1 (tooling-2) |
+| Turborepo, `vp run` | task runner | not now: 3 packages; look again with timings (tooling-8) |
+| `typeCheck: true` in `vp check` (tsrs) | typecheck | tsrs targets TS 7.1 beta; project pins 7.0.2 (tooling-9) |
+| Root `tsc --build` with project references | typecheck | `composite` + declaration emit in every package (tooling-9) |
+| Renovate | dependency updates | not now: taze by hand (tooling-5) |
+| stylelint | lint | not now: little custom CSS; revisit in ui (tooling-13) |
+| react-doctor in CI | lint | one manual run only (tooling-13) |

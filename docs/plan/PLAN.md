@@ -1,7 +1,7 @@
 # Plan
 
 ## Status
-Foundation done (2026-11-29). Proposed, not blocking: G-1, A-1 host internals and exports, A-6. Starter done: verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest, run 46191693724, 2026-11-28); user machine (Node v26, 2026-11-28, user report): install, `pnpm dev`, two-tab test passed; check, test, build not run yet. Current epic: tooling (research); slices tooling/01–03 ready, not run yet.
+Foundation done (2026-11-29). Proposed, not blocking: G-1, A-1 host internals and exports, A-6. Starter done: verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest, run 46191693724, 2026-11-28); user machine (Node v26, 2026-11-28, user report): install, `pnpm dev`, two-tab test passed; check, test, build not run yet. Current epic: tooling (**decided**, 2026-11-29): all questions Accepted or Deferred (tooling-1…tooling-15). Next: two slices (tooling-14) replace slices tooling/01–03.
 
 ## Record
 | Item | Value |
@@ -18,7 +18,7 @@ Foundation done (2026-11-29). Proposed, not blocking: G-1, A-1 host internals an
 | `docs/plan/interview-log.md` | `questionnaire-log.md` (foundation); decisions-log.md (tooling); review file → Decisions log (review rounds) |
 | `docs/plan/review-2026-11-28.md` | `docs/plan/reviews/2026-11-28-foundation-starter.md` |
 | `docs/plan/starter-agent-prompt.md` | deleted (X-1; git keeps it) |
-| tooling tasks 1, 2, 3 | slices tooling/01, tooling/02, tooling/03 |
+| tooling tasks 1, 2, 3 | slices tooling/01, tooling/02, tooling/03 (to be merged into two slices, tooling-14) |
 | tooling-2a, tooling-3a, tooling-3b | tooling-2.1, tooling-3.1, tooling-3.2 |
 | S-1…S-8 (first names) | starter-1…starter-8 |
 | starter-1…8, tooling-1…11, V-1…V-30, K-rules, topic IDs | unchanged |
@@ -30,12 +30,12 @@ Order — **Accepted** (W-1, R-1): spike → starter → tooling → ui → back
 |---|---|---|---|---|
 | spike | version fit (STACK → Version-fit spike) | technical | done | — |
 | starter | structure, reference examples, minimal shell | technical | done | spike |
-| tooling | K1 checks, agent loader files, Convex AI files, skills, dependency updates, Windows parity | technical | research | starter |
-| ui | Mantine theme (Supabase-like, blue, dark chrome, light + dark), full shell, design skill | technical | not started | tooling |
+| tooling | K1 checks, agent loader files, Convex AI files, skills, dependency updates, Windows parity | technical | decided | starter |
+| ui | Mantine theme (Supabase-like, blue, dark chrome, light + dark), full shell, design skill, slow checks (tooling-6), Storybook (tooling-13) | technical | not started | tooling |
 | backend | Convex modules, auth, connector seam spike | technical | not started | ui |
 | data | Query, Zustand, TanStack DB, schema | technical | not started | backend |
 | extensions | plugin stages 2–4 (runtime toggle spike), provider seams | technical | not started | data |
-| hosting | zero-cost deploy (spike), remote/phone access, performance expectations (Q-4) | technical | not started | extensions |
+| hosting | zero-cost deploy (spike), remote/phone access, performance expectations (Q-4), bundle visualizer (tooling-13) | technical | not started | extensions |
 | features | product features | product | out of starter scope | all |
 
 ## Coverage
@@ -68,22 +68,22 @@ Order — **Accepted** (W-1, R-1): spike → starter → tooling → ui → back
 | K-6 | Answered | CONTRACTS.md → Enforcement |
 | Q-1 | Answered | QUALITY.md → Code structure |
 | Q-2 | Answered (Q-2.1, Q-2.2, Q-2.3) | QUALITY.md → UI |
-| Q-3 | Answered; slow checks Deferred → tooling | QUALITY.md → Tests |
+| Q-3 | Answered; slow checks Deferred → ui (tooling-6) | QUALITY.md → Tests |
 | Q-4 | Deferred → hosting | QUALITY.md → Tests |
 | S-1 | Answered (C-4) | STACK.md |
 | S-2 | Answered (C-4) | STACK.md |
 | S-3 | Answered (C-4) | STACK.md |
 | S-4 | Deferred → data | STACK.md |
 | S-5 | Deferred → backend | STACK.md |
-| S-6 | Deferred → tooling | STACK.md |
-| S-7 | Deferred → tooling (boundary checks Accepted: tooling-2) | STACK.md |
+| S-6 | Answered (tooling-5, -7, -8, -9, -13) | STACK.md |
+| S-7 | Answered (tooling-2, tooling-9) | STACK.md |
 | R-1 | Answered | ARCHITECTURE.md → Open risks |
 | T-1 | Answered | AGENT-TOOLING.md |
-| T-2 | Deferred → tooling (V-7: Pocock, Karpathy wanted) | AGENT-TOOLING.md |
+| T-2 | Answered (tooling-4, tooling-12); design skill Deferred → ui | AGENT-TOOLING.md |
 | W-1 | Answered | PLAN.md → Epics |
 | G-1 | Proposed (terms drafted, not confirmed) | CONTEXT.md |
 
 ## Next
-1. Coding agent → slices tooling/01, tooling/02, tooling/03 in order; stop for review after each → unblocks tooling round 3.
-2. User → on your machine run `pnpm check`, `pnpm test`, `pnpm build` and the shell check (V-17) → feeds tooling-7.
-3. Planning chat → `plan-epic` tooling round 3: research tooling-4, tooling-9, tooling-8 → then tooling-5…tooling-7.
+1. User → `plan-to-slices` for tooling: two slices per tooling-14 (A checks and config, B agent files); remove slices tooling/01–03.
+2. User → install the Pocock plugin globally in Claude Code and Codex (AGENT-TOOLING.md, tooling-12.2).
+3. User → on your machine run `pnpm check`, `pnpm test`, `pnpm build` and the shell check (V-17); best after slice A (Node 26.13.1).

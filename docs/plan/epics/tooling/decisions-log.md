@@ -93,3 +93,24 @@ Options: accept · change
 Recommendation: accept
 Answer: "Accept (Recommended)"
 Status: Accepted
+
+## tooling — round 4 — 2026-11-29
+After extra research (pnpm monorepo practice, Vite+ guides, react-doctor). User note: "did you even do research for: pnpm monorepo best practices, vite plus guides, best practices, react doctor".
+
+### tooling-16 pnpm workspace settings: add catalogMode strict, catalogPrune true, engineStrict true, and `pnpm dedupe --check` in CI?
+Options: add all four · only catalog rules · none
+Recommendation: add all four
+Answer: "Add all four (Recommended)"
+Status: Accepted
+
+### tooling-17 Commit hook: run `vp staged` (vp check --fix on staged files) before each commit via .vite-hooks/pre-commit?
+Options: yes, vp staged · no, CI is enough
+Recommendation: yes, vp staged
+Answer: "Yes, vp staged (Recommended)"
+Status: Accepted
+
+### tooling-13.1 react-doctor one manual run: which flags?
+Options: no telemetry, no supply-chain · no telemetry only
+Recommendation: no telemetry, no supply-chain
+Answer: "No telemetry, no supply-chain (Recommended)"
+Status: Accepted

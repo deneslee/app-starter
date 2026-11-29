@@ -19,9 +19,11 @@ Before you work in a package, read its `AGENTS.md` if it has one. Today: `packag
 - Package manager: pnpm 12 via Corepack (`packageManager`), pnpm workspaces. — **Accepted** (C-4)
 - Never npx. Use `pnpm dlx` / `pnpm exec`. — **Accepted** (C-4)
 - Fixed stack: TanStack Start, React, TypeScript, Mantine, Convex. — **Accepted** (C-4)
-- Runtime: Node 26 LTS. — **Accepted** (starter-2, tooling-11). The repo pins 24.21.0 until the tooling checks slice is done.
+- Runtime: Node 26 LTS. — **Accepted** (starter-2, tooling-11). The repo pins 24.21.0 until slice tooling/01 is done.
 - Vite+ is a project devDependency only (dev, build, test, check). It does not manage Node or pnpm. — **Accepted** (starter-4)
+- Versions: outside packages only through the catalog (`catalog:`, add with `pnpm add --save-catalog`); our packages through `workspace:*`. — **Accepted** (tooling-16)
 - New package versions install only after 1 day (`minimumReleaseAge`). Do not add excludes to get around it. — **Accepted** (tooling-5)
+- Never add Vite+ markers to an `AGENTS.md` file. — **Accepted** (tooling-4)
 - Keep `packages/convex/convex/_generated` committed after a schema or function change (`pnpm dev` regenerates it).
 
 ## Working rules
@@ -43,7 +45,7 @@ Verified in the build session (Linux) and CI (GitHub Actions ubuntu-latest), 202
 | `pnpm build` | production build of `apps/web` |
 
 The local Convex backend does not start when `TZ` is set. Unset `TZ` before `pnpm dev`.
-Dependency updates: `pnpm exec taze` (tooling-5), after the tooling checks slice adds it. Run it only when the user asks.
+After slice tooling/01: a pre-commit hook runs `vp check --fix` on staged files (`VP_GIT_HOOKS=0` skips it), and `pnpm exec taze -r` lists dependency updates (run it only when the user asks).
 
 ## Rules
 - Copy the patterns of the reference examples (docs/ARCHITECTURE.md → Reference examples).

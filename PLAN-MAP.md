@@ -22,9 +22,8 @@ Last repo copy: N/A — working store is the repo
 | epic.md (tooling) | docs/plan/epics/tooling/epic.md | same | exists |
 | research.md (tooling) | docs/plan/epics/tooling/research.md | same | exists |
 | decisions-log.md (tooling) | docs/plan/epics/tooling/decisions-log.md | same | exists |
-| slice 01-node-26.md (tooling) | docs/plan/epics/tooling/slices/01-node-26.md | same | exists |
-| slice 02-convex-ai-files.md (tooling) | docs/plan/epics/tooling/slices/02-convex-ai-files.md | same | exists |
-| slice 03-boundary-rules.md (tooling) | docs/plan/epics/tooling/slices/03-boundary-rules.md | same | exists |
+| slice 01-checks-and-config.md (tooling) | docs/plan/epics/tooling/slices/01-checks-and-config.md | same | exists |
+| slice 02-agent-files.md (tooling) | docs/plan/epics/tooling/slices/02-agent-files.md | same | exists |
 | review 2026-11-28-foundation-starter.md | docs/plan/reviews/2026-11-28-foundation-starter.md | same | exists |
 
 ## Not mapped

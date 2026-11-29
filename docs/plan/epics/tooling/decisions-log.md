@@ -32,3 +32,64 @@ Options: engines >=26 and @types/node 26 · keep engines >=24.11 and @types/node
 Recommendation: engines >=26 and @types/node 26
 Answer: engines >=26 and @types/node 26
 Status: Accepted
+
+## tooling — round 3 — 2026-11-29
+### tooling-4 Agent loader files: how do Claude Code, Codex and Antigravity get the repo rules?
+Options: AGENTS.md + thin CLAUDE.md (@AGENTS.md) next to each · AGENTS.md only · generated per agent
+Recommendation: AGENTS.md + thin CLAUDE.md — works in every Claude Code session; Codex and Antigravity read AGENTS.md natively
+Answer: "AGENTS.md + thin CLAUDE.md (Recommended)"
+Status: Accepted
+
+### tooling-9 Typecheck: which tool type-checks the repo?
+Options: tsc per package + root typecheck · typeCheck in vp check (tsrs) · root tsc --build
+Recommendation: tsc per package + root — GA compiler matches the pinned TS 7.0.2; tsrs targets TS 7.1 beta
+Answer: "tsc per package + root (Recommended)"
+Status: Accepted
+
+### tooling-8 Task runner for recursive scripts?
+Options: keep pnpm -r · vp run -r · Turborepo
+Recommendation: keep pnpm -r — 3 packages, little to cache
+Answer: "Keep pnpm -r (Recommended)"
+Status: Accepted
+
+### tooling-5 Dependency updates: how do catalog versions get updated?
+Options: taze by hand · Renovate PRs · both
+Recommendation: taze by hand, minimumReleaseAge 1440 explicit, remove the 7 exact excludes (V-21)
+Answer: "taze by hand (Recommended)"
+Status: Accepted
+
+### tooling-6 Slow checks: when do we add them?
+Options: Deferred → ui · 1 smoke test, local · smoke test in CI
+Recommendation: Deferred → ui — the full shell is built there
+Answer: "Deferred to ui (Recommended)"
+Status: Deferred → ui
+
+### tooling-7 Windows in CI?
+Options: Windows job on push to main + manual · Windows local only · every push and PR
+Recommendation: main push + manual — private repo, about $0.05 per Windows run from the $12 included
+Answer: "main push + manual (Recommended)"
+Status: Accepted
+
+### tooling-12 Skills: TanStack skills via pnpm native approve (both skill dirs); Pocock as global plugin (Claude Code, Codex); Karpathy rules as 4 own lines in root AGENTS.md?
+Options: accept the set · accept, no Pocock · change parts
+Recommendation: accept the set
+Answer: "Accept the set (Recommended)"
+Status: Accepted (tooling-12.1, tooling-12.2, tooling-12.3)
+
+### tooling-13 Extras: Storybook Deferred → ui; stylelint Not chosen now; bundle visualizer Deferred → hosting; react-doctor Not chosen; editor setting fix (V-25)?
+Options: accept all · add react-doctor (one manual run with pnpm dlx, telemetry off) · change parts
+Recommendation: accept all
+Answer: "Add react-doctor"
+Status: Accepted with react-doctor: one manual run, pnpm dlx, telemetry off
+
+### tooling-14 How do we group all tooling work into slices?
+Options: two slices (checks and config; agent files) · one slice · three slices
+Recommendation: two slices
+Answer: "Two slices (Recommended)"
+Status: Accepted
+
+### tooling-15 Accept the tooling "Done when" list?
+Options: accept · change
+Recommendation: accept
+Answer: "Accept (Recommended)"
+Status: Accepted

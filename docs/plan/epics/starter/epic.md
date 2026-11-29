@@ -15,20 +15,20 @@ REQUIREMENTS → Core capabilities (P-3.1, P-3.2); C-4; ARCHITECTURE → Structu
 ## Questions
 | ID | Question | Needs research | Status |
 |---|---|---|---|
-| starter-3 | Template extras: Storybook, stylelint, Renovate, bundle visualizer | yes | Deferred → tooling |
-| starter-5 | Typecheck path | yes | Deferred → tooling (tooling-9) |
-| starter-7 | Approve TanStack Intent skills from pnpm 12 (`pnpm approve`)? | yes | Deferred → tooling |
+| starter-3 | Template extras: Storybook, stylelint, Renovate, bundle visualizer | yes | decided in tooling (tooling-5, tooling-13) |
+| starter-5 | Typecheck path | yes | decided in tooling (tooling-9) |
+| starter-7 | Approve TanStack Intent skills from pnpm 12 (`pnpm approve`)? | yes | decided in tooling (tooling-12.1) |
 
 ## Decisions
 | ID | Decision | Status |
 |---|---|---|
 | starter-1 | Package names `@app/web`, `@app/ui`, `@app/convex` | **Accepted** |
-| starter-2 | Node 26 LTS (was 24; repo still pins 24.21.0). Details: tooling-11; applied in slice tooling/01 | **Accepted** |
-| starter-3 | Template extras left out: Storybook, stylelint, Renovate, bundle visualizer | Deferred → tooling |
+| starter-2 | Node 26 LTS (was 24; repo still pins 24.21.0). Details: tooling-11; applied in the tooling checks slice | **Accepted** |
+| starter-3 | Template extras: Storybook Deferred → ui; stylelint not chosen now; bundle visualizer Deferred → hosting; Renovate not chosen now (taze by hand) | **Accepted** (tooling-5, tooling-13) |
 | starter-4 | Vite+ as project devDependency only (dev, build, test, check); not managing Node or pnpm | **Accepted** |
-| starter-5 | Typecheck with `tsc` per package (TS 7 native); `vp check` = format + lint only | Proposed — Deferred → tooling (tooling-9) |
+| starter-5 | Typecheck with `tsc` per package (TS 7 native) + root typecheck; `vp check` = format + lint only | **Accepted** (tooling-9) |
 | starter-6 | Color scheme stored by Mantine (localStorage); no Zustand yet | **Accepted** (revisit in data) |
-| starter-7 | TanStack Intent skills from pnpm 12 (`pnpm approve`) not approved | Deferred → tooling |
+| starter-7 | TanStack Router / Start skills linked by pnpm native approval (`permissions`), not the Intent CLI | **Accepted** (tooling-12.1) |
 | starter-8 | Mutations through `useMutation` from `convex/react` (not Query `useMutation`) | **Accepted** |
 Updated docs: STACK.md, ARCHITECTURE.md, AGENTS.md.
 

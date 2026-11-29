@@ -17,7 +17,9 @@
 
 ## Tests
 - Starter test level: fast checks only — typecheck, lint, format, unused code, Vitest + Testing Library, convex-test, build. Locally and on every push. — **Accepted** (Q-3)
-- Slow checks (visual, real-backend, end-to-end) → Deferred → tooling (tooling-6).
+- Typecheck: `tsc --noEmit` per package plus the root config. — **Accepted** (tooling-9)
+- Windows: the fast checks also run in CI on Windows, on push to `main` and by hand. — **Accepted** (tooling-7)
+- Slow checks (visual, real-backend, end-to-end) → Deferred → ui (tooling-6).
 - Test behaviour through public interfaces. — **Accepted**
 - Performance expectations → Deferred → hosting (Q-4).
 
